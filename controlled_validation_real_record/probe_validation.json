@@ -1,0 +1,1 @@
+{"protocol":"deterministic no-argument view/pure ABI functions only","selected":[{"probe_id":"abi:owner()","selector":"0x8da5cb5b","status":"success","return_value":"0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf"}],"state_changing_functions_executed":false,"unsupported_or_argument_requiring_functions":"not selected by default protocol"}

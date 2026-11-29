@@ -1,0 +1,204 @@
+{
+  "provenance": "reconstruction_dashboard_new_execution",
+  "timestamp": "2026-11-24T13:53:03.078840+00:00",
+  "environment": "py-evm-explicit-fallback",
+  "evm": {
+    "rpc_url": null,
+    "receipt_timeout_seconds": 30.0,
+    "gas_limit": 8000000
+  },
+  "source": "pragma solidity ^0.5.11; contract DashboardSample { function value() external pure returns(uint) { return 42; } }",
+  "source_sha256": "a579a91a3c7b6c8042f16ba23f819751cded66b4f3fb4f2b30a123b175670d4f",
+  "compilation": {
+    "status": "success",
+    "source_name": "DashboardSample.sol",
+    "source_sha256": "a579a91a3c7b6c8042f16ba23f819751cded66b4f3fb4f2b30a123b175670d4f",
+    "contract_name": "DashboardSample",
+    "compiler_version": "0.5.11",
+    "compiler_binary_sha256": "fb8e9f8c3381162da2548cb3115006f7b375844d8a04b97150f4294e7d4228d5",
+    "compiler_settings": {
+      "optimizer_enabled": false,
+      "optimizer_runs": 200,
+      "evm_version": null
+    },
+    "abi": [
+      {
+        "constant": true,
+        "inputs": [],
+        "name": "value",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "payable": false,
+        "stateMutability": "pure",
+        "type": "function"
+      }
+    ],
+    "bytecode": "6080604052348015600f57600080fd5b5060878061001e6000396000f3fe6080604052348015600f57600080fd5b506004361060285760003560e01c80633fa4f24514602d575b600080fd5b60336049565b6040518082815260200191505060405180910390f35b6000602a90509056fea265627a7a7231582092233825a406a084a3f92bfe0266414a0ae6bdb488959531b1afa1ebc8e2630064736f6c634300050b0032",
+    "errors": [],
+    "warnings": [],
+    "raw_output": {
+      "contracts": {
+        "DashboardSample.sol": {
+          "DashboardSample": {
+            "abi": [
+              {
+                "constant": true,
+                "inputs": [],
+                "name": "value",
+                "outputs": [
+                  {
+                    "internalType": "uint256",
+                    "name": "",
+                    "type": "uint256"
+                  }
+                ],
+                "payable": false,
+                "stateMutability": "pure",
+                "type": "function"
+              }
+            ],
+            "evm": {
+              "bytecode": {
+                "linkReferences": {},
+                "object": "6080604052348015600f57600080fd5b5060878061001e6000396000f3fe6080604052348015600f57600080fd5b506004361060285760003560e01c80633fa4f24514602d575b600080fd5b60336049565b6040518082815260200191505060405180910390f35b6000602a90509056fea265627a7a7231582092233825a406a084a3f92bfe0266414a0ae6bdb488959531b1afa1ebc8e2630064736f6c634300050b0032",
+                "opcodes": "PUSH1 0x80 PUSH1 0x40 MSTORE CALLVALUE DUP1 ISZERO PUSH1 0xF JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST POP PUSH1 0x87 DUP1 PUSH2 0x1E PUSH1 0x0 CODECOPY PUSH1 0x0 RETURN INVALID PUSH1 0x80 PUSH1 0x40 MSTORE CALLVALUE DUP1 ISZERO PUSH1 0xF JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST POP PUSH1 0x4 CALLDATASIZE LT PUSH1 0x28 JUMPI PUSH1 0x0 CALLDATALOAD PUSH1 0xE0 SHR DUP1 PUSH4 0x3FA4F245 EQ PUSH1 0x2D JUMPI JUMPDEST PUSH1 0x0 DUP1 REVERT JUMPDEST PUSH1 0x33 PUSH1 0x49 JUMP JUMPDEST PUSH1 0x40 MLOAD DUP1 DUP3 DUP2 MSTORE PUSH1 0x20 ADD SWAP2 POP POP PUSH1 0x40 MLOAD DUP1 SWAP2 SUB SWAP1 RETURN JUMPDEST PUSH1 0x0 PUSH1 0x2A SWAP1 POP SWAP1 JUMP INVALID LOG2 PUSH6 0x627A7A723158 KECCAK256 SWAP3 0x23 CODESIZE 0x25 LOG4 MOD LOG0 DUP5 LOG3 0xf9 0x2b INVALID MUL PUSH7 0x414A0AE6BDB488 SWAP6 SWAP6 BALANCE 0xb1 0xaf LOG1 0xeb 0xc8 0xe2 PUSH4 0x64736F PUSH13 0x634300050B0032000000000000 ",
+                "sourceMap": "25:88:0:-;;;;8:9:-1;5:2;;;30:1;27;20:12;5:2;25:88:0;;;;;;;"
+              },
+              "deployedBytecode": {
+                "linkReferences": {},
+                "object": "6080604052348015600f57600080fd5b506004361060285760003560e01c80633fa4f24514602d575b600080fd5b60336049565b6040518082815260200191505060405180910390f35b6000602a90509056fea265627a7a7231582092233825a406a084a3f92bfe0266414a0ae6bdb488959531b1afa1ebc8e2630064736f6c634300050b0032",
+                "opcodes": "PUSH1 0x80 PUSH1 0x40 MSTORE CALLVALUE DUP1 ISZERO PUSH1 0xF JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST POP PUSH1 0x4 CALLDATASIZE LT PUSH1 0x28 JUMPI PUSH1 0x0 CALLDATALOAD PUSH1 0xE0 SHR DUP1 PUSH4 0x3FA4F245 EQ PUSH1 0x2D JUMPI JUMPDEST PUSH1 0x0 DUP1 REVERT JUMPDEST PUSH1 0x33 PUSH1 0x49 JUMP JUMPDEST PUSH1 0x40 MLOAD DUP1 DUP3 DUP2 MSTORE PUSH1 0x20 ADD SWAP2 POP POP PUSH1 0x40 MLOAD DUP1 SWAP2 SUB SWAP1 RETURN JUMPDEST PUSH1 0x0 PUSH1 0x2A SWAP1 POP SWAP1 JUMP INVALID LOG2 PUSH6 0x627A7A723158 KECCAK256 SWAP3 0x23 CODESIZE 0x25 LOG4 MOD LOG0 DUP5 LOG3 0xf9 0x2b INVALID MUL PUSH7 0x414A0AE6BDB488 SWAP6 SWAP6 BALANCE 0xb1 0xaf LOG1 0xeb 0xc8 0xe2 PUSH4 0x64736F PUSH13 0x634300050B0032000000000000 ",
+                "sourceMap": "25:88:0:-;;;;8:9:-1;5:2;;;30:1;27;20:12;5:2;25:88:0;;;;;;;;;;;;;;;;;;;52:59;;;:::i;:::-;;;;;;;;;;;;;;;;;;;;91:4;106:2;99:9;;52:59;:::o"
+              }
+            }
+          }
+        }
+      },
+      "sources": {
+        "DashboardSample.sol": {
+          "id": 0
+        }
+      }
+    }
+  },
+  "deployment": {
+    "status": "success",
+    "contract_id": "dashboard-synthetic-001",
+    "source_sha256": "a579a91a3c7b6c8042f16ba23f819751cded66b4f3fb4f2b30a123b175670d4f",
+    "compilation_status": "success",
+    "compiler_version": "0.5.11",
+    "contract_name": "DashboardSample",
+    "transaction_hash": "2e2d7ff4e32665a2f20d47e57e428f94dcb1278941615dcc21a8953597eee0fd",
+    "contract_address": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+    "gas_used": 82601,
+    "elapsed_ms": 39.46130000986159,
+    "error": null,
+    "abi_available": true,
+    "bytecode_available": true,
+    "probe_interface": [
+      {
+        "name": "value",
+        "signature": "value()",
+        "selector": "0x3fa4f245",
+        "inputs": [],
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "state_mutability": "pure",
+        "read_only": true,
+        "callable_without_arguments": true
+      }
+    ]
+  },
+  "probes": [
+    {
+      "status": "success",
+      "contract_id": "dashboard-synthetic-001",
+      "source_sha256": "a579a91a3c7b6c8042f16ba23f819751cded66b4f3fb4f2b30a123b175670d4f",
+      "contract_name": "DashboardSample",
+      "contract_address": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+      "probe_id": "abi:value()",
+      "function_name": "value",
+      "function_selector": "0x3fa4f245",
+      "input_arguments": [],
+      "state_mutability": "pure",
+      "estimated_gas": 35702,
+      "gas_estimation_error": null,
+      "actual_gas_used": null,
+      "transaction_hash": null,
+      "return_value": "42",
+      "elapsed_ms": 10.407399968244135,
+      "error": null,
+      "skip_reason": null
+    }
+  ],
+  "receipts": {
+    "deployment": {
+      "blockHash": "b'\\x02*\\xd0-\\xe2k\\xaa_\\x07V\\xcfr\\xb8\\t\\\\ez\\xb8eY\\xd6\\x82M]G\\x01\\x86E\\xa6\\x0b\\x18c'",
+      "blockNumber": "1",
+      "contractAddress": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+      "cumulativeGasUsed": "82601",
+      "effectiveGasPrice": "1000000000",
+      "from": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+      "gasUsed": "82601",
+      "logs": "[]",
+      "state_root": "b'\\x01'",
+      "status": "1",
+      "to": "",
+      "transactionHash": "b\".-\\x7f\\xf4\\xe3&e\\xa2\\xf2\\rG\\xe5~B\\x8f\\x94\\xdc\\xb1'\\x89Aa]\\xcc!\\xa8\\x955\\x97\\xee\\xe0\\xfd\"",
+      "transactionIndex": "0",
+      "type": "2"
+    }
+  },
+  "decision": {
+    "contract_id": "dashboard-synthetic-001",
+    "source_path": "DashboardSample.sol",
+    "source_sha256": "a579a91a3c7b6c8042f16ba23f819751cded66b4f3fb4f2b30a123b175670d4f",
+    "compiled": true,
+    "compilation_status": "success",
+    "compiler_version": "0.5.11",
+    "compiler_settings": "{\"evm_version\": null, \"optimizer_enabled\": false, \"optimizer_runs\": 200}",
+    "compiler_errors": "",
+    "compiler_warnings": "",
+    "contract_name": "DashboardSample",
+    "abi_available": true,
+    "bytecode_available": true,
+    "deployment_status": "success",
+    "deployment_transaction_hash": "2e2d7ff4e32665a2f20d47e57e428f94dcb1278941615dcc21a8953597eee0fd",
+    "deployment_contract_address": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+    "deployment_gas_used": 82601,
+    "deployment_elapsed_ms": 39.46130000986159,
+    "deployment_error": "",
+    "abi_probe_interface": "[{\"callable_without_arguments\": true, \"inputs\": [], \"name\": \"value\", \"outputs\": [{\"internalType\": \"uint256\", \"name\": \"\", \"type\": \"uint256\"}], \"read_only\": true, \"selector\": \"0x3fa4f245\", \"signature\": \"value()\", \"state_mutability\": \"pure\"}]",
+    "probe_results": "[{\"actual_gas_used\": null, \"contract_address\": \"0xF2E246BB76DF876Cef8b38ae84130F4F55De395b\", \"contract_id\": \"dashboard-synthetic-001\", \"contract_name\": \"DashboardSample\", \"elapsed_ms\": 10.407399968244135, \"error\": null, \"estimated_gas\": 35702, \"function_name\": \"value\", \"function_selector\": \"0x3fa4f245\", \"gas_estimation_error\": null, \"input_arguments\": [], \"probe_id\": \"abi:value()\", \"return_value\": \"42\", \"skip_reason\": null, \"source_sha256\": \"a579a91a3c7b6c8042f16ba23f819751cded66b4f3fb4f2b30a123b175670d4f\", \"state_mutability\": \"pure\", \"status\": \"success\", \"transaction_hash\": null}]",
+    "rpc_connected": true,
+    "dynamic_ok": true,
+    "estimated_gas": 100.0,
+    "complexity": 1.0,
+    "vulnerability_probability": 0.5,
+    "ml_evidence_available": true,
+    "stage1_risk_score": "",
+    "input_warnings": "[]",
+    "rule_security": 83.749556,
+    "ml_security": 50.0,
+    "gas_security": 99.908883,
+    "complexity_security": 99.706635,
+    "full_security_score": 76.044038,
+    "stage2_deployment_score": 23.955962,
+    "full_decision": "DEPLOY",
+    "full_primary_reason": "policy_threshold_met",
+    "gt_any_vuln": "",
+    "processing_ms": 0.0331,
+    "error": ""
+  },
+  "input_warnings": []
+}

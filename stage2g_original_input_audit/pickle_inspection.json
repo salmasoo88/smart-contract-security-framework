@@ -1,0 +1,8 @@
+{
+  "method": "Static pickletools opcode inspection only; no pickle was deserialized because unpickling can execute code.",
+  "artefacts": [
+    {"path": "C:/Users/Shima/Desktop/dissertation/SolidiFI.pkl", "sha256": "adaf4ea4bc06f3dd14af4a28cac5b1c06817e568fa583bd8fb5a2759437cd8f2", "protocol": 4, "structure": "STRONGLY SUPPORTED list-like mapping records", "fields": ["contract_data", "contract", "features", "label", "metadata", "analysis", "static_analysis", "embedding", "risk_score"], "embedding": "numpy reconstruction opcode, shape (1, 768)", "model": "No trained sklearn/xgboost/torch model class established"},
+    {"path": "C:/Users/Shima/Desktop/dissertation/SmartBugs.pkl", "sha256": "600a03f2b21195027f76e6e6349dafb4ca6e2dc34e61da19fc5313f85d13f644", "protocol": 4, "structure": "STRONGLY SUPPORTED list-like mapping records", "fields": ["contract_data", "contract", "features", "label", "metadata", "analysis", "static_analysis", "embedding", "risk_score"], "embedding": "numpy reconstruction opcode, shape (1, 768)", "model": "No trained model object established; 582 MB file not deserialized"},
+    {"path": "C:/Users/Shima/Desktop/dissertation/OpenZeppelin.pkl", "sha256": "ec0a6ccf9debf1c16781445c4b9106080d00478b0559469336db7c7b7b9711c8", "protocol": 4, "structure": "CONFIRMED empty list opcode sequence"}
+  ]
+}

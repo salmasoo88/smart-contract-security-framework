@@ -1,0 +1,1 @@
+{"compiler":"0.5.11","compilation_status":"success","contract_name":"owned","abi_available":true,"bytecode_available":true,"environment":"fresh isolated PyEVM","deployment_status":"success","contract_address":"0xF2E246BB76DF876Cef8b38ae84130F4F55De395b","note":"Address is deterministic for an equivalent fresh eth-tester chain; it is not a public deployment."}

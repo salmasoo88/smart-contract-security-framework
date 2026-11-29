@@ -1,0 +1,201 @@
+{
+  "source_sha256": "fc23a61b77576bb9270a7098698f4a61801a56876017db908b0c85ea2cfcf800",
+  "compilation": {
+    "status": "success",
+    "source_name": "ganache-runtime-synthetic.sol",
+    "source_sha256": "fc23a61b77576bb9270a7098698f4a61801a56876017db908b0c85ea2cfcf800",
+    "contract_name": "RuntimeSample",
+    "compiler_version": "0.5.11",
+    "compiler_binary_sha256": "fb8e9f8c3381162da2548cb3115006f7b375844d8a04b97150f4294e7d4228d5",
+    "compiler_settings": {
+      "optimizer_enabled": false,
+      "optimizer_runs": 200,
+      "evm_version": null
+    },
+    "abi": [
+      {
+        "constant": true,
+        "inputs": [],
+        "name": "value",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "payable": false,
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "constant": false,
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "next",
+            "type": "uint256"
+          }
+        ],
+        "name": "setValue",
+        "outputs": [],
+        "payable": false,
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "value",
+            "type": "uint256"
+          }
+        ],
+        "name": "ValueChanged",
+        "type": "event"
+      }
+    ],
+    "bytecode": "608060405234801561001057600080fd5b5060fd8061001f6000396000f3fe6080604052348015600f57600080fd5b506004361060325760003560e01c80633fa4f24514603757806355241077146053575b600080fd5b603d607e565b6040518082815260200191505060405180910390f35b607c60048036036020811015606757600080fd5b81019080803590602001909291905050506087565b005b60008054905090565b806000819055507f93fe6d397c74fdf1402a8b72e47b68512f0510d7b98a4bc4cbdf6ac7108b3c59816040518082815260200191505060405180910390a15056fea265627a7a723158203c15c1dd641bc9de2f32de91da053e989a3e5029adcfce52d547e5b7ae9dc5bf64736f6c634300050b0032",
+    "errors": [],
+    "warnings": [],
+    "raw_output": {
+      "contracts": {
+        "ganache-runtime-synthetic.sol": {
+          "RuntimeSample": {
+            "abi": [
+              {
+                "constant": true,
+                "inputs": [],
+                "name": "value",
+                "outputs": [
+                  {
+                    "internalType": "uint256",
+                    "name": "",
+                    "type": "uint256"
+                  }
+                ],
+                "payable": false,
+                "stateMutability": "view",
+                "type": "function"
+              },
+              {
+                "constant": false,
+                "inputs": [
+                  {
+                    "internalType": "uint256",
+                    "name": "next",
+                    "type": "uint256"
+                  }
+                ],
+                "name": "setValue",
+                "outputs": [],
+                "payable": false,
+                "stateMutability": "nonpayable",
+                "type": "function"
+              },
+              {
+                "anonymous": false,
+                "inputs": [
+                  {
+                    "indexed": false,
+                    "internalType": "uint256",
+                    "name": "value",
+                    "type": "uint256"
+                  }
+                ],
+                "name": "ValueChanged",
+                "type": "event"
+              }
+            ],
+            "evm": {
+              "bytecode": {
+                "linkReferences": {},
+                "object": "608060405234801561001057600080fd5b5060fd8061001f6000396000f3fe6080604052348015600f57600080fd5b506004361060325760003560e01c80633fa4f24514603757806355241077146053575b600080fd5b603d607e565b6040518082815260200191505060405180910390f35b607c60048036036020811015606757600080fd5b81019080803590602001909291905050506087565b005b60008054905090565b806000819055507f93fe6d397c74fdf1402a8b72e47b68512f0510d7b98a4bc4cbdf6ac7108b3c59816040518082815260200191505060405180910390a15056fea265627a7a723158203c15c1dd641bc9de2f32de91da053e989a3e5029adcfce52d547e5b7ae9dc5bf64736f6c634300050b0032",
+                "opcodes": "PUSH1 0x80 PUSH1 0x40 MSTORE CALLVALUE DUP1 ISZERO PUSH2 0x10 JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST POP PUSH1 0xFD DUP1 PUSH2 0x1F PUSH1 0x0 CODECOPY PUSH1 0x0 RETURN INVALID PUSH1 0x80 PUSH1 0x40 MSTORE CALLVALUE DUP1 ISZERO PUSH1 0xF JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST POP PUSH1 0x4 CALLDATASIZE LT PUSH1 0x32 JUMPI PUSH1 0x0 CALLDATALOAD PUSH1 0xE0 SHR DUP1 PUSH4 0x3FA4F245 EQ PUSH1 0x37 JUMPI DUP1 PUSH4 0x55241077 EQ PUSH1 0x53 JUMPI JUMPDEST PUSH1 0x0 DUP1 REVERT JUMPDEST PUSH1 0x3D PUSH1 0x7E JUMP JUMPDEST PUSH1 0x40 MLOAD DUP1 DUP3 DUP2 MSTORE PUSH1 0x20 ADD SWAP2 POP POP PUSH1 0x40 MLOAD DUP1 SWAP2 SUB SWAP1 RETURN JUMPDEST PUSH1 0x7C PUSH1 0x4 DUP1 CALLDATASIZE SUB PUSH1 0x20 DUP2 LT ISZERO PUSH1 0x67 JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST DUP2 ADD SWAP1 DUP1 DUP1 CALLDATALOAD SWAP1 PUSH1 0x20 ADD SWAP1 SWAP3 SWAP2 SWAP1 POP POP POP PUSH1 0x87 JUMP JUMPDEST STOP JUMPDEST PUSH1 0x0 DUP1 SLOAD SWAP1 POP SWAP1 JUMP JUMPDEST DUP1 PUSH1 0x0 DUP2 SWAP1 SSTORE POP PUSH32 0x93FE6D397C74FDF1402A8B72E47B68512F0510D7B98A4BC4CBDF6AC7108B3C59 DUP2 PUSH1 0x40 MLOAD DUP1 DUP3 DUP2 MSTORE PUSH1 0x20 ADD SWAP2 POP POP PUSH1 0x40 MLOAD DUP1 SWAP2 SUB SWAP1 LOG1 POP JUMP INVALID LOG2 PUSH6 0x627A7A723158 KECCAK256 EXTCODECOPY ISZERO 0xc1 0xdd PUSH5 0x1BC9DE2F32 0xde SWAP2 0xda SDIV RETURNDATACOPY SWAP9 SWAP11 RETURNDATACOPY POP 0x29 0xad 0xcf 0xce MSTORE 0xd5 0x47 0xe5 0xb7 0xae SWAP14 0xc5 0xbf PUSH5 0x736F6C6343 STOP SDIV SIGNEXTEND STOP ORIGIN ",
+                "sourceMap": "25:242:0:-;;;;8:9:-1;5:2;;;30:1;27;20:12;5:2;25:242:0;;;;;;;"
+              },
+              "deployedBytecode": {
+                "linkReferences": {},
+                "object": "6080604052348015600f57600080fd5b506004361060325760003560e01c80633fa4f24514603757806355241077146053575b600080fd5b603d607e565b6040518082815260200191505060405180910390f35b607c60048036036020811015606757600080fd5b81019080803590602001909291905050506087565b005b60008054905090565b806000819055507f93fe6d397c74fdf1402a8b72e47b68512f0510d7b98a4bc4cbdf6ac7108b3c59816040518082815260200191505060405180910390a15056fea265627a7a723158203c15c1dd641bc9de2f32de91da053e989a3e5029adcfce52d547e5b7ae9dc5bf64736f6c634300050b0032",
+                "opcodes": "PUSH1 0x80 PUSH1 0x40 MSTORE CALLVALUE DUP1 ISZERO PUSH1 0xF JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST POP PUSH1 0x4 CALLDATASIZE LT PUSH1 0x32 JUMPI PUSH1 0x0 CALLDATALOAD PUSH1 0xE0 SHR DUP1 PUSH4 0x3FA4F245 EQ PUSH1 0x37 JUMPI DUP1 PUSH4 0x55241077 EQ PUSH1 0x53 JUMPI JUMPDEST PUSH1 0x0 DUP1 REVERT JUMPDEST PUSH1 0x3D PUSH1 0x7E JUMP JUMPDEST PUSH1 0x40 MLOAD DUP1 DUP3 DUP2 MSTORE PUSH1 0x20 ADD SWAP2 POP POP PUSH1 0x40 MLOAD DUP1 SWAP2 SUB SWAP1 RETURN JUMPDEST PUSH1 0x7C PUSH1 0x4 DUP1 CALLDATASIZE SUB PUSH1 0x20 DUP2 LT ISZERO PUSH1 0x67 JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST DUP2 ADD SWAP1 DUP1 DUP1 CALLDATALOAD SWAP1 PUSH1 0x20 ADD SWAP1 SWAP3 SWAP2 SWAP1 POP POP POP PUSH1 0x87 JUMP JUMPDEST STOP JUMPDEST PUSH1 0x0 DUP1 SLOAD SWAP1 POP SWAP1 JUMP JUMPDEST DUP1 PUSH1 0x0 DUP2 SWAP1 SSTORE POP PUSH32 0x93FE6D397C74FDF1402A8B72E47B68512F0510D7B98A4BC4CBDF6AC7108B3C59 DUP2 PUSH1 0x40 MLOAD DUP1 DUP3 DUP2 MSTORE PUSH1 0x20 ADD SWAP2 POP POP PUSH1 0x40 MLOAD DUP1 SWAP2 SUB SWAP1 LOG1 POP JUMP INVALID LOG2 PUSH6 0x627A7A723158 KECCAK256 EXTCODECOPY ISZERO 0xc1 0xdd PUSH5 0x1BC9DE2F32 0xde SWAP2 0xda SDIV RETURNDATACOPY SWAP9 SWAP11 RETURNDATACOPY POP 0x29 0xad 0xcf 0xce MSTORE 0xd5 0x47 0xe5 0xb7 0xae SWAP14 0xc5 0xbf PUSH5 0x736F6C6343 STOP SDIV SIGNEXTEND STOP ORIGIN ",
+                "sourceMap": "25:242:0:-;;;;8:9:-1;5:2;;;30:1;27;20:12;5:2;25:242:0;;;;;;;;;;;;;;;;;;;;;;;;115:64;;;:::i;:::-;;;;;;;;;;;;;;;;;;;184:81;;;;;;13:2:-1;8:3;5:11;2:2;;;29:1;26;19:12;2:2;184:81:0;;;;;;;;;;;;;;;;;:::i;:::-;;115:64;155:4;170:6;;163:13;;115:64;:::o;184:81::-;233:4;224:6;:13;;;;244:18;257:4;244:18;;;;;;;;;;;;;;;;;;184:81;:::o"
+              }
+            }
+          }
+        }
+      },
+      "sources": {
+        "ganache-runtime-synthetic.sol": {
+          "id": 0
+        }
+      }
+    }
+  },
+  "deployment": {
+    "status": "success",
+    "contract_id": "ganache-runtime-synthetic",
+    "source_sha256": "fc23a61b77576bb9270a7098698f4a61801a56876017db908b0c85ea2cfcf800",
+    "compilation_status": "success",
+    "compiler_version": "0.5.11",
+    "contract_name": "RuntimeSample",
+    "transaction_hash": "78b6915e3f06cf6188fb0f39c4a9bbf71546ccebd5a02205ec259964ed5a49df",
+    "contract_address": "0xEb9cC54BE1A291323e43035524c4f10258f60736",
+    "gas_used": 108093,
+    "elapsed_ms": 26.899599994067103,
+    "error": null,
+    "abi_available": true,
+    "bytecode_available": true,
+    "probe_interface": [
+      {
+        "name": "value",
+        "signature": "value()",
+        "selector": "0x3fa4f245",
+        "inputs": [],
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "state_mutability": "view",
+        "read_only": true,
+        "callable_without_arguments": true
+      },
+      {
+        "name": "setValue",
+        "signature": "setValue(uint256)",
+        "selector": "0x55241077",
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "next",
+            "type": "uint256"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "nonpayable",
+        "read_only": false,
+        "callable_without_arguments": false
+      }
+    ]
+  },
+  "deployment_receipt": {
+    "transactionHash": "b'x\\xb6\\x91^?\\x06\\xcfa\\x88\\xfb\\x0f9\\xc4\\xa9\\xbb\\xf7\\x15F\\xcc\\xeb\\xd5\\xa0\"\\x05\\xec%\\x99d\\xedZI\\xdf'",
+    "transactionIndex": "0",
+    "blockNumber": "3",
+    "blockHash": "b'DK\\x163\\x9e\\t^\\xdf\\x10\\x1dD\\xbaqq$\\xbb=\\xe3[\\x05L\\x86\\xd9k\\xe5L6\\x879~}D'",
+    "from": "0x5977c45b9f94D8E477956026bA53ecE03A160FEe",
+    "to": "None",
+    "cumulativeGasUsed": "108093",
+    "gasUsed": "108093",
+    "contractAddress": "0xEb9cC54BE1A291323e43035524c4f10258f60736",
+    "logs": "[]",
+    "logsBloom": "b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'",
+    "status": "1",
+    "effectiveGasPrice": "852499189",
+    "type": "2"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "method": "Read-only JSON parsing of archive entries.",
+  "schemas": [
+    {"path": "C:/Users/Shima/Downloads/json-csv.zip::json-csv/2-With-ML-Result/solidifi-350/raw_results.json", "sha256": "2f5074f5d85bb3aa36667e40f1c3835e39b3260bd48c95336c88c17b241db410", "root": "list[350]", "top_level_keys": ["contract_data", "analysis"], "contract_data_keys": ["contract", "features", "label", "metadata"], "analysis_keys": ["static_analysis", "dynamic_analysis", "vulnerability_prediction", "gas_analysis", "code_quality", "embedding", "risk_score"]},
+    {"path": "C:/Users/Shima/Downloads/json-csv.zip::json-csv/1-fulldataset-without-MLmodelsResult/solidifi350/raw_results_solidifi.json", "sha256": "80ea520eb43ba36602eaab962c43c4e42173c203eed47787d8799762e26a5680", "root": "list[350]", "relationship": "same metadata.file_path and source hash per path as first export; only metadata.timestamp differs"}
+  ]
+}

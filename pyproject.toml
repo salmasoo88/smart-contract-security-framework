@@ -1,0 +1,23 @@
+[project]
+name = "s3-guard-stage2-reconstruction"
+version = "0.1.0"
+description = "Traceable reconstruction of the S3-Guard Stage 2 deployment mediator"
+requires-python = ">=3.11"
+dependencies = [
+  "web3>=6.0",
+  "py-solc-x>=2.0",
+  "eth-tester>=0.11.0b1",
+  "py-evm>=0.10.0b6",
+  "streamlit>=1.40",
+]
+
+[project.scripts]
+s3-guard-stage2 = "s3_guard_stage2.evaluator:main"
+s3-guard-dashboard = "s3_guard_stage2.webapp:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

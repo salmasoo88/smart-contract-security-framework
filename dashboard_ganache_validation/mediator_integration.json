@@ -1,0 +1,57 @@
+{
+  "input_evidence": {
+    "ml_probability": 0.0,
+    "complexity": 1,
+    "estimated_gas": 100,
+    "static_findings": {
+      "controlled-synthetic": {
+        "severity": "low",
+        "count": 1
+      }
+    }
+  },
+  "input_warnings": [],
+  "decision_trace": {
+    "contract_id": "ganache-runtime-synthetic",
+    "source_path": "ganache-runtime-synthetic.sol",
+    "source_sha256": "fc23a61b77576bb9270a7098698f4a61801a56876017db908b0c85ea2cfcf800",
+    "compiled": true,
+    "compilation_status": "success",
+    "compiler_version": "0.5.11",
+    "compiler_settings": "{\"evm_version\": null, \"optimizer_enabled\": false, \"optimizer_runs\": 200}",
+    "compiler_errors": "",
+    "compiler_warnings": "",
+    "contract_name": "RuntimeSample",
+    "abi_available": true,
+    "bytecode_available": true,
+    "deployment_status": "success",
+    "deployment_transaction_hash": "78b6915e3f06cf6188fb0f39c4a9bbf71546ccebd5a02205ec259964ed5a49df",
+    "deployment_contract_address": "0xEb9cC54BE1A291323e43035524c4f10258f60736",
+    "deployment_gas_used": 108093,
+    "deployment_elapsed_ms": 26.899599994067103,
+    "deployment_error": "",
+    "abi_probe_interface": "[{\"callable_without_arguments\": true, \"inputs\": [], \"name\": \"value\", \"outputs\": [{\"internalType\": \"uint256\", \"name\": \"\", \"type\": \"uint256\"}], \"read_only\": true, \"selector\": \"0x3fa4f245\", \"signature\": \"value()\", \"state_mutability\": \"view\"}, {\"callable_without_arguments\": false, \"inputs\": [{\"internalType\": \"uint256\", \"name\": \"next\", \"type\": \"uint256\"}], \"name\": \"setValue\", \"outputs\": [], \"read_only\": false, \"selector\": \"0x55241077\", \"signature\": \"setValue(uint256)\", \"state_mutability\": \"nonpayable\"}]",
+    "probe_results": "[{\"actual_gas_used\": null, \"contract_address\": \"0xEb9cC54BE1A291323e43035524c4f10258f60736\", \"contract_id\": \"ganache-runtime-synthetic\", \"contract_name\": \"RuntimeSample\", \"elapsed_ms\": 19.811800040770322, \"error\": null, \"estimated_gas\": 23355, \"function_name\": \"value\", \"function_selector\": \"0x3fa4f245\", \"gas_estimation_error\": null, \"input_arguments\": [], \"probe_id\": \"abi:value()\", \"return_value\": \"0\", \"skip_reason\": null, \"source_sha256\": \"fc23a61b77576bb9270a7098698f4a61801a56876017db908b0c85ea2cfcf800\", \"state_mutability\": \"view\", \"status\": \"success\", \"transaction_hash\": null}]",
+    "rpc_connected": true,
+    "dynamic_ok": true,
+    "estimated_gas": 100.0,
+    "complexity": 1.0,
+    "vulnerability_probability": 0.5,
+    "ml_evidence_available": true,
+    "stage1_risk_score": "",
+    "input_warnings": "[]",
+    "rule_security": 83.749556,
+    "ml_security": 50.0,
+    "gas_security": 99.908883,
+    "complexity_security": 99.706635,
+    "full_security_score": 76.044038,
+    "stage2_deployment_score": 23.955962,
+    "full_decision": "DEPLOY",
+    "full_primary_reason": "policy_threshold_met",
+    "gt_any_vuln": "",
+    "processing_ms": 0.0466,
+    "error": ""
+  },
+  "runtime_evidence_passed_to_mediator": true,
+  "note": "This is a new reconstructed run, not historical Chapter 8 evidence."
+}

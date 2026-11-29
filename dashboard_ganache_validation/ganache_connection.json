@@ -1,0 +1,46 @@
+{
+  "timestamp": "2026-11-24T15:56:42.043578+00:00",
+  "local_only": true,
+  "runtime_chain": {
+    "executable": "C:\\Users\\Shima\\Desktop\\dissertation\\s3_guard_stage2_reconstruction\\tools\\ganache\\node_modules\\.bin\\ganache.cmd",
+    "rpc_url": "http://127.0.0.1:8545",
+    "reachable": true,
+    "chain_id": 1337,
+    "accounts": [
+      "0x5977c45b9f94D8E477956026bA53ecE03A160FEe",
+      "0x22ea4633862AB6D47248317065420B4C69E3e3a2",
+      "0x80EFbAb0a24c3A22FDcdF355A428D14e4A3d5698",
+      "0xA599f9D06098bAB7D191407D5a9C98D96B6b3D66",
+      "0xfD50A08ce33A93911C8D94f8C1BDd943f6E5A776"
+    ],
+    "balances_wei": [
+      99999836898824859634,
+      100000000000000000000,
+      100000000000000000000,
+      100000000000000000000,
+      100000000000000000000
+    ],
+    "error": null
+  },
+  "inspection": {
+    "executable": "C:\\Users\\Shima\\Desktop\\dissertation\\s3_guard_stage2_reconstruction\\tools\\ganache\\node_modules\\.bin\\ganache.cmd",
+    "rpc_url": "http://127.0.0.1:8545",
+    "reachable": true,
+    "chain_id": 1337,
+    "accounts": [
+      "0x5977c45b9f94D8E477956026bA53ecE03A160FEe",
+      "0x22ea4633862AB6D47248317065420B4C69E3e3a2",
+      "0x80EFbAb0a24c3A22FDcdF355A428D14e4A3d5698",
+      "0xA599f9D06098bAB7D191407D5a9C98D96B6b3D66",
+      "0xfD50A08ce33A93911C8D94f8C1BDd943f6E5A776"
+    ],
+    "balances_wei": [
+      99999744749630023057,
+      100000000000000000000,
+      100000000000000000000,
+      100000000000000000000,
+      100000000000000000000
+    ],
+    "error": null
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "default_read_only_probes": [
+    {
+      "status": "success",
+      "contract_id": "ganache-runtime-synthetic",
+      "source_sha256": "fc23a61b77576bb9270a7098698f4a61801a56876017db908b0c85ea2cfcf800",
+      "contract_name": "RuntimeSample",
+      "contract_address": "0xEb9cC54BE1A291323e43035524c4f10258f60736",
+      "probe_id": "abi:value()",
+      "function_name": "value",
+      "function_selector": "0x3fa4f245",
+      "input_arguments": [],
+      "state_mutability": "view",
+      "estimated_gas": 23355,
+      "gas_estimation_error": null,
+      "actual_gas_used": null,
+      "transaction_hash": null,
+      "return_value": "0",
+      "elapsed_ms": 19.811800040770322,
+      "error": null,
+      "skip_reason": null
+    }
+  ],
+  "explicit_state_changing_probe": [
+    {
+      "status": "success",
+      "contract_id": "ganache-runtime-synthetic",
+      "source_sha256": "fc23a61b77576bb9270a7098698f4a61801a56876017db908b0c85ea2cfcf800",
+      "contract_name": "RuntimeSample",
+      "contract_address": "0xEb9cC54BE1A291323e43035524c4f10258f60736",
+      "probe_id": "user-selected:setValue",
+      "function_name": "setValue",
+      "function_selector": "0x55241077",
+      "input_arguments": [
+        "7"
+      ],
+      "state_mutability": "nonpayable",
+      "estimated_gas": 44613,
+      "gas_estimation_error": null,
+      "actual_gas_used": 44613,
+      "transaction_hash": "c2c670a2c8ac7410e9b2daf554605157b773230628f57dd6b7fdd47926f6420f",
+      "return_value": null,
+      "elapsed_ms": 25.870000012218952,
+      "error": null,
+      "skip_reason": null
+    }
+  ],
+  "state_changing_receipts": [
+    {
+      "transactionHash": "b'\\xc2\\xc6p\\xa2\\xc8\\xact\\x10\\xe9\\xb2\\xda\\xf5T`QW\\xb7s#\\x06(\\xf5}\\xd6\\xb7\\xfd\\xd4y&\\xf6B\\x0f'",
+      "transactionIndex": 0,
+      "blockNumber": 4,
+      "blockHash": "b\"\\xdc\\xee\\xccu\\xaa\\xd0\\xef\\x98+\\xef\\xae\\xbeC\\xf7A\\x8a\\x97\\xfe+\\xbe\\x80\\x16\\xcdq'R\\xa3\\xbe\\xa3\\xa0\\x10\\x17\"",
+      "from": "0x5977c45b9f94D8E477956026bA53ecE03A160FEe",
+      "to": "0xEb9cC54BE1A291323e43035524c4f10258f60736",
+      "cumulativeGasUsed": 44613,
+      "gasUsed": 44613,
+      "contractAddress": null,
+      "logs": [
+        "AttributeDict({'address': '0xEb9cC54BE1A291323e43035524c4f10258f60736', 'blockHash': HexBytes('0xdceecc75aad0ef982befaebe43f7418a97fe2bbe8016cd712752a3bea3a01017'), 'blockNumber': 4, 'data': HexBytes('0x0000000000000000000000000000000000000000000000000000000000000007'), 'logIndex': 0, 'removed': False, 'topics': [HexBytes('0x93fe6d397c74fdf1402a8b72e47b68512f0510d7b98a4bc4cbdf6ac7108b3c59')], 'transactionHash': HexBytes('0xc2c670a2c8ac7410e9b2daf554605157b773230628f57dd6b7fdd47926f6420f'), 'transactionIndex': 0})"
+      ],
+      "logsBloom": "b'@\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x02\\x00\\x00\\x00\\x01\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x02\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x04\\x00@\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'",
+      "status": 1,
+      "effectiveGasPrice": 748816453,
+      "type": 2
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "provenance": "reconstruction_dashboard_new_execution",
+  "timestamp": "2026-11-24T20:28:50.339121+00:00",
+  "environment": "py-evm-explicit-fallback",
+  "evm": {
+    "rpc_url": null,
+    "receipt_timeout_seconds": 30.0,
+    "gas_limit": 8000000
+  },
+  "source": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.20;\n\n/// @title ReentrancyVulnerable\n/// @notice Intentionally vulnerable training contract for local Ganache testing only.\n/// @dev The external call occurs before the user's balance is reduced.\ncontract ReentrancyVulnerable {\n    mapping(address => uint256) public balances;\n\n    function deposit() external payable {\n        balances[msg.sender] += msg.value;\n    }\n\n    function withdraw(uint256 amount) external {\n        require(balances[msg.sender] >= amount, \"Insufficient balance\");\n\n        // VULNERABILITY: external interaction before state update.\n        (bool success, ) = payable(msg.sender).call{value: amount}(\"\");\n        require(success, \"Transfer failed\");\n\n        // State update happens too late, enabling re-entrant withdrawals.\n        balances[msg.sender] -= amount;\n    }\n\n    function getBalance() external view returns (uint256) {\n        return balances[msg.sender];\n    }\n\n    function contractBalance() external view returns (uint256) {\n        return address(this).balance;\n    }\n}\n",
+  "source_sha256": "fa7ca338d6a9dd86101c3ec4d611a2737a47abfeb7431cf3a9eb8dea7770c241",
+  "compilation": {
+    "status": "version_incompatible",
+    "source_name": "ReentrancyVulnerable.sol",
+    "source_sha256": "fa7ca338d6a9dd86101c3ec4d611a2737a47abfeb7431cf3a9eb8dea7770c241",
+    "contract_name": null,
+    "compiler_version": null,
+    "compiler_binary_sha256": null,
+    "compiler_settings": {
+      "optimizer_enabled": false,
+      "optimizer_runs": 200,
+      "evm_version": null
+    },
+    "abi": null,
+    "bytecode": null,
+    "errors": [
+      "No installed solc version satisfies all source pragma constraints: ^0.8.20"
+    ],
+    "warnings": [],
+    "raw_output": null
+  },
+  "deployment": null,
+  "probes": [],
+  "receipts": {},
+  "decision": {
+    "contract_id": "ReentrancyVulnerable.sol",
+    "source_path": "ReentrancyVulnerable.sol",
+    "source_sha256": "fa7ca338d6a9dd86101c3ec4d611a2737a47abfeb7431cf3a9eb8dea7770c241",
+    "compiled": false,
+    "compilation_status": "version_incompatible",
+    "compiler_version": "",
+    "compiler_settings": "{\"evm_version\": null, \"optimizer_enabled\": false, \"optimizer_runs\": 200}",
+    "compiler_errors": "No installed solc version satisfies all source pragma constraints: ^0.8.20",
+    "compiler_warnings": "",
+    "contract_name": "",
+    "abi_available": false,
+    "bytecode_available": false,
+    "deployment_status": "not_attempted",
+    "deployment_transaction_hash": "",
+    "deployment_contract_address": "",
+    "deployment_gas_used": "",
+    "deployment_elapsed_ms": "",
+    "deployment_error": "",
+    "abi_probe_interface": "[]",
+    "probe_results": "[]",
+    "rpc_connected": false,
+    "dynamic_ok": false,
+    "estimated_gas": "",
+    "complexity": 0.0,
+    "vulnerability_probability": 0.5,
+    "ml_evidence_available": false,
+    "stage1_risk_score": "",
+    "input_warnings": "[\"ml_aggregate_probability_missing\", \"complexity_missing\"]",
+    "rule_security": 100.0,
+    "ml_security": 50.0,
+    "gas_security": 0.0,
+    "complexity_security": 99.752738,
+    "full_security_score": 29.069654,
+    "stage2_deployment_score": 70.930346,
+    "full_decision": "REVIEW",
+    "full_primary_reason": "compiler_version_incompatible",
+    "gt_any_vuln": "",
+    "processing_ms": 0.1053,
+    "error": "No installed solc version satisfies all source pragma constraints: ^0.8.20"
+  },
+  "input_warnings": [
+    "ml_aggregate_probability_missing",
+    "complexity_missing"
+  ]
+}

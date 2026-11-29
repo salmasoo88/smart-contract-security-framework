@@ -1,0 +1,71 @@
+{
+  "configuration_version": "stage2-reconstruction-candidate-v1",
+  "status": "candidate_not_frozen",
+  "provenance": "new reconstruction; not recovered historical implementation",
+  "environment": {
+    "python": "3.12.14",
+    "dependency_lock": "requirements.lock",
+    "solc": {
+      "version": "0.5.11+commit.22be8592.Windows.msvc",
+      "install_path": ".solcx",
+      "binary_path": ".solcx/solc-v0.5.11/solc.exe",
+      "sha256": "fb8e9f8c3381162da2548cb3115006f7b375844d8a04b97150f4294e7d4228d5",
+      "selection": "Project-local inventory only; require 0.5.11 and reject incompatible pragmas."
+    },
+    "evm": {
+      "provider": "eth-tester with PyEVMBackend",
+      "network": "new isolated in-memory chain per experiment",
+      "public_networks_permitted": false
+    }
+  },
+  "policy": {
+    "profile": "balanced-reconstruction-v1",
+    "status": "reconstruction choice; not historical v4",
+    "security_components": {
+      "rule": {"weight": 0.45, "alpha": {"high": 1.35, "medium": 0.95, "low": 0.65}, "severity_weight": {"high": 1.0, "medium": 0.62, "low": 0.34}},
+      "ml": {"weight": 0.3, "sigma": 0.13},
+      "gas": {"weight": 0.2, "slope": 7.0, "reference": 5500000.0},
+      "complexity": {"weight": 0.05, "slope": 6.0, "reference": 35.0}
+    },
+    "fusion": {"geometric_weight": 0.6, "arithmetic_weight": 0.4, "geometric_floor": 0.000001},
+    "output": "deployment_score = 100 - internal_security_score",
+    "thresholds": {"deploy_min_security": 68.0, "review_min_security": 50.0},
+    "gate_precedence": ["compiler_unavailable_or_incompatible_or_not_attempted => REVIEW", "compile_failure => REJECT", "deployment_infrastructure_or_failure => REVIEW", "probe_rpc_or_timeout => REVIEW", "incomplete_runtime => REVIEW", "missing_or_excessive_gas => REVIEW", "score thresholds => DEPLOY/REVIEW/REJECT"],
+    "review_handling": "REVIEW is terminal and is never silently converted to DEPLOY or REJECT."
+  },
+  "probe_protocol": {
+    "status": "reconstruction choice; not historical fixed sequence",
+    "eligibility": "ABI function entries only; default candidate set is no-argument view/pure functions; other arguments require an explicit supplied ProbeSpec.",
+    "ordering": "lexicographic ABI signature order in an approved experiment manifest",
+    "state_changing": "disabled by default; requires explicit enablement and transaction gas limit",
+    "timeout_seconds": 30.0,
+    "transaction_gas_limit": 8000000,
+    "gas": "estimate_gas and receipt gasUsed are separate fields",
+    "statuses": ["success", "skipped", "invalid_arguments", "reverted", "timeout", "rpc_unavailable", "failed"]
+  },
+  "measurement_protocol": {
+    "decision_latency_ms": "timer around policy decision calculation only",
+    "compilation_ms": "must be recorded independently before any benchmark run",
+    "deployment_ms": "DeploymentResult.elapsed_ms",
+    "probe_ms": "ProbeResult.elapsed_ms per probe",
+    "aggregate_latency": "must state included stages and report all submitted records separately from completed records",
+    "timeouts": "reported as timeout outcomes; never treated as measured successful execution"
+  },
+  "dataset_manifest": {
+    "schema_version": "reconstruction-manifest-v1",
+    "archive": "C:/Users/Shima/Downloads/json-csv.zip",
+    "archive_sha256": "fc881e85301ec311c7181c2896393370e70d0d6345211cc81fd6f74b0ff654c9",
+    "candidate_entry": "json-csv/2-With-ML-Result/solidifi-350/raw_results.json",
+    "entry_sha256": "2f5074f5d85bb3aa36667e40f1c3835e39b3260bd48c95336c88c17b241db410",
+    "records": 350,
+    "identity": "full metadata.file_path plus SHA-256 of embedded source",
+    "known_issue": "embedded labels mark all 350 records is_vulnerable=false, conflicting with the historical runtime summary's 7 safe / 343 vulnerable partition; do not compute false-block metrics until resolved"
+  },
+  "output_schema": {
+    "detail_csv": "stage2_detail_reconstruction.csv",
+    "runtime_json": "stage2_runtime_detail_reconstruction.json",
+    "summary_json": "stage2_summary_reconstruction.json",
+    "provenance": "reconstruction"
+  },
+  "freeze_blockers": ["dataset reference-label contradiction", "historical v4 policy and probe sequence not recovered", "historical Ganache timing configuration not recovered", "benchmark stage timings are not yet implemented"]
+}

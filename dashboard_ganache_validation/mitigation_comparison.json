@@ -1,0 +1,843 @@
+{
+  "weakness": "Unchecked low-level external call: the original ignores the boolean success result.",
+  "relevance": "A failed external interaction can be silently accepted by the original contract.",
+  "proposal": {
+    "finding": "unchecked external call",
+    "supported": true,
+    "explanation": "The supplied finding identifies an unchecked low-level value call.",
+    "proposed_change": "Capture the call result and require success.",
+    "original_sha256": "1d7df4325930080ee62aad6a5e5fead780bfd2a5027283de417abff99ef2143f",
+    "patched_source": "pragma solidity ^0.5.11;\ncontract UncheckedExternalCall {\n    event PaymentAttempted(bool reportedSuccess);\n    function label() external pure returns (uint) { return 1; }\n    function pay(address payable recipient) external payable {\n        (bool sent, ) = recipient.call.value(msg.value)(\"\"); require(sent, \"external call failed\");\n        emit PaymentAttempted(true);\n    }\n}",
+    "limitation": "Compilation and a successful local call do not prove this change is secure or behaviour-preserving.",
+    "patched_sha256": "3b2e2f144ac6c47c45c044969c7878bbd11a8f7a3ddd09ee71154e8aaca450d5"
+  },
+  "original_chain": {
+    "executable": "C:\\Users\\Shima\\Desktop\\dissertation\\s3_guard_stage2_reconstruction\\tools\\ganache\\node_modules\\.bin\\ganache.cmd",
+    "rpc_url": "http://127.0.0.1:8546",
+    "reachable": true,
+    "chain_id": 1338,
+    "accounts": [
+      "0xE3a6EeEE9dC015E38a83b0B704608BAA253314CB",
+      "0x8B8719d1ccfCB17730af98a993bc3f18Acf7c248",
+      "0xC2245ba1e54E28cd6BBF909078592E32741C6dfa",
+      "0x04C9Ddef4cc60F8240f667a7cdAb154e951d883C",
+      "0xAB9103bD6d0A1554aA8ccB7073A3892dBcC16586"
+    ],
+    "balances_wei": [
+      100000000000000000000,
+      100000000000000000000,
+      100000000000000000000,
+      100000000000000000000,
+      100000000000000000000
+    ],
+    "error": null
+  },
+  "patched_chain": {
+    "executable": "C:\\Users\\Shima\\Desktop\\dissertation\\s3_guard_stage2_reconstruction\\tools\\ganache\\node_modules\\.bin\\ganache.cmd",
+    "rpc_url": "http://127.0.0.1:8547",
+    "reachable": true,
+    "chain_id": 1339,
+    "accounts": [
+      "0x84Beba3E50edd129C00D38d265Fd328C85393081",
+      "0xf589956d12CA82fa6d8e655c7ae88cC48856F060",
+      "0x9e20AE34FE7FbDC827C0665d5195A38be8ddd847",
+      "0x260B0c4f79627863Cc564d230Ad96577B4994b35",
+      "0x6991530C966f5eb5f3e3Db870490116E8d15f5b0"
+    ],
+    "balances_wei": [
+      100000000000000000000,
+      100000000000000000000,
+      100000000000000000000,
+      100000000000000000000,
+      100000000000000000000
+    ],
+    "error": null
+  },
+  "original": {
+    "result": {
+      "provenance": "reconstruction_dashboard_new_execution",
+      "timestamp": "2026-11-24T15:56:46.764223+00:00",
+      "environment": "ganache-local",
+      "evm": {
+        "rpc_url": "http://127.0.0.1:8546",
+        "receipt_timeout_seconds": 30.0,
+        "gas_limit": 8000000
+      },
+      "source": "pragma solidity ^0.5.11;\ncontract UncheckedExternalCall {\n    event PaymentAttempted(bool reportedSuccess);\n    function label() external pure returns (uint) { return 1; }\n    function pay(address payable recipient) external payable {\n        recipient.call.value(msg.value)(\"\");\n        emit PaymentAttempted(true);\n    }\n}",
+      "source_sha256": "1d7df4325930080ee62aad6a5e5fead780bfd2a5027283de417abff99ef2143f",
+      "compilation": {
+        "status": "success",
+        "source_name": "ganache-weak-original.sol",
+        "source_sha256": "1d7df4325930080ee62aad6a5e5fead780bfd2a5027283de417abff99ef2143f",
+        "contract_name": "UncheckedExternalCall",
+        "compiler_version": "0.5.11",
+        "compiler_binary_sha256": "fb8e9f8c3381162da2548cb3115006f7b375844d8a04b97150f4294e7d4228d5",
+        "compiler_settings": {
+          "optimizer_enabled": false,
+          "optimizer_runs": 200,
+          "evm_version": null
+        },
+        "abi": [
+          {
+            "constant": false,
+            "inputs": [
+              {
+                "internalType": "address payable",
+                "name": "recipient",
+                "type": "address"
+              }
+            ],
+            "name": "pay",
+            "outputs": [],
+            "payable": true,
+            "stateMutability": "payable",
+            "type": "function"
+          },
+          {
+            "constant": true,
+            "inputs": [],
+            "name": "label",
+            "outputs": [
+              {
+                "internalType": "uint256",
+                "name": "",
+                "type": "uint256"
+              }
+            ],
+            "payable": false,
+            "stateMutability": "pure",
+            "type": "function"
+          },
+          {
+            "anonymous": false,
+            "inputs": [
+              {
+                "indexed": false,
+                "internalType": "bool",
+                "name": "reportedSuccess",
+                "type": "bool"
+              }
+            ],
+            "name": "PaymentAttempted",
+            "type": "event"
+          }
+        ],
+        "bytecode": "608060405234801561001057600080fd5b50610180806100206000396000f3fe6080604052600436106100295760003560e01c80630c11dedd1461002e578063cb4774c414610072575b600080fd5b6100706004803603602081101561004457600080fd5b81019080803573ffffffffffffffffffffffffffffffffffffffff16906020019092919050505061009d565b005b34801561007e57600080fd5b50610087610142565b6040518082815260200191505060405180910390f35b8073ffffffffffffffffffffffffffffffffffffffff163460405180600001905060006040518083038185875af1925050503d80600081146100fb576040519150601f19603f3d011682016040523d82523d6000602084013e610100565b606091505b5050507fce93d4582bd495039b68cdab929b01a1df79743d724be1f2a5d00b8a3be1cb7a6001604051808215151515815260200191505060405180910390a150565b6000600190509056fea265627a7a72315820d1c7fb9e9bcb2a7ce5cc66650ee36213bd5c37a250d48727930c78ed9cf3ba1264736f6c634300050b0032",
+        "errors": [],
+        "warnings": [
+          "ganache-weak-original.sol:6:9: Warning: Return value of low-level calls not used.\n        recipient.call.value(msg.value)(\"\");\n        ^---------------------------------^\n"
+        ],
+        "raw_output": {
+          "contracts": {
+            "ganache-weak-original.sol": {
+              "UncheckedExternalCall": {
+                "abi": [
+                  {
+                    "constant": false,
+                    "inputs": [
+                      {
+                        "internalType": "address payable",
+                        "name": "recipient",
+                        "type": "address"
+                      }
+                    ],
+                    "name": "pay",
+                    "outputs": [],
+                    "payable": true,
+                    "stateMutability": "payable",
+                    "type": "function"
+                  },
+                  {
+                    "constant": true,
+                    "inputs": [],
+                    "name": "label",
+                    "outputs": [
+                      {
+                        "internalType": "uint256",
+                        "name": "",
+                        "type": "uint256"
+                      }
+                    ],
+                    "payable": false,
+                    "stateMutability": "pure",
+                    "type": "function"
+                  },
+                  {
+                    "anonymous": false,
+                    "inputs": [
+                      {
+                        "indexed": false,
+                        "internalType": "bool",
+                        "name": "reportedSuccess",
+                        "type": "bool"
+                      }
+                    ],
+                    "name": "PaymentAttempted",
+                    "type": "event"
+                  }
+                ],
+                "evm": {
+                  "bytecode": {
+                    "linkReferences": {},
+                    "object": "608060405234801561001057600080fd5b50610180806100206000396000f3fe6080604052600436106100295760003560e01c80630c11dedd1461002e578063cb4774c414610072575b600080fd5b6100706004803603602081101561004457600080fd5b81019080803573ffffffffffffffffffffffffffffffffffffffff16906020019092919050505061009d565b005b34801561007e57600080fd5b50610087610142565b6040518082815260200191505060405180910390f35b8073ffffffffffffffffffffffffffffffffffffffff163460405180600001905060006040518083038185875af1925050503d80600081146100fb576040519150601f19603f3d011682016040523d82523d6000602084013e610100565b606091505b5050507fce93d4582bd495039b68cdab929b01a1df79743d724be1f2a5d00b8a3be1cb7a6001604051808215151515815260200191505060405180910390a150565b6000600190509056fea265627a7a72315820d1c7fb9e9bcb2a7ce5cc66650ee36213bd5c37a250d48727930c78ed9cf3ba1264736f6c634300050b0032",
+                    "opcodes": "PUSH1 0x80 PUSH1 0x40 MSTORE CALLVALUE DUP1 ISZERO PUSH2 0x10 JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST POP PUSH2 0x180 DUP1 PUSH2 0x20 PUSH1 0x0 CODECOPY PUSH1 0x0 RETURN INVALID PUSH1 0x80 PUSH1 0x40 MSTORE PUSH1 0x4 CALLDATASIZE LT PUSH2 0x29 JUMPI PUSH1 0x0 CALLDATALOAD PUSH1 0xE0 SHR DUP1 PUSH4 0xC11DEDD EQ PUSH2 0x2E JUMPI DUP1 PUSH4 0xCB4774C4 EQ PUSH2 0x72 JUMPI JUMPDEST PUSH1 0x0 DUP1 REVERT JUMPDEST PUSH2 0x70 PUSH1 0x4 DUP1 CALLDATASIZE SUB PUSH1 0x20 DUP2 LT ISZERO PUSH2 0x44 JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST DUP2 ADD SWAP1 DUP1 DUP1 CALLDATALOAD PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND SWAP1 PUSH1 0x20 ADD SWAP1 SWAP3 SWAP2 SWAP1 POP POP POP PUSH2 0x9D JUMP JUMPDEST STOP JUMPDEST CALLVALUE DUP1 ISZERO PUSH2 0x7E JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST POP PUSH2 0x87 PUSH2 0x142 JUMP JUMPDEST PUSH1 0x40 MLOAD DUP1 DUP3 DUP2 MSTORE PUSH1 0x20 ADD SWAP2 POP POP PUSH1 0x40 MLOAD DUP1 SWAP2 SUB SWAP1 RETURN JUMPDEST DUP1 PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND CALLVALUE PUSH1 0x40 MLOAD DUP1 PUSH1 0x0 ADD SWAP1 POP PUSH1 0x0 PUSH1 0x40 MLOAD DUP1 DUP4 SUB DUP2 DUP6 DUP8 GAS CALL SWAP3 POP POP POP RETURNDATASIZE DUP1 PUSH1 0x0 DUP2 EQ PUSH2 0xFB JUMPI PUSH1 0x40 MLOAD SWAP2 POP PUSH1 0x1F NOT PUSH1 0x3F RETURNDATASIZE ADD AND DUP3 ADD PUSH1 0x40 MSTORE RETURNDATASIZE DUP3 MSTORE RETURNDATASIZE PUSH1 0x0 PUSH1 0x20 DUP5 ADD RETURNDATACOPY PUSH2 0x100 JUMP JUMPDEST PUSH1 0x60 SWAP2 POP JUMPDEST POP POP POP PUSH32 0xCE93D4582BD495039B68CDAB929B01A1DF79743D724BE1F2A5D00B8A3BE1CB7A PUSH1 0x1 PUSH1 0x40 MLOAD DUP1 DUP3 ISZERO ISZERO ISZERO ISZERO DUP2 MSTORE PUSH1 0x20 ADD SWAP2 POP POP PUSH1 0x40 MLOAD DUP1 SWAP2 SUB SWAP1 LOG1 POP JUMP JUMPDEST PUSH1 0x0 PUSH1 0x1 SWAP1 POP SWAP1 JUMP INVALID LOG2 PUSH6 0x627A7A723158 KECCAK256 0xd1 0xc7 0xfb SWAP15 SWAP12 0xcb 0x2a PUSH29 0xE5CC66650EE36213BD5C37A250D48727930C78ED9CF3BA1264736F6C63 NUMBER STOP SDIV SIGNEXTEND STOP ORIGIN ",
+                    "sourceMap": "25:299:0:-;;;;8:9:-1;5:2;;;30:1;27;20:12;5:2;25:299:0;;;;;;;"
+                  },
+                  "deployedBytecode": {
+                    "linkReferences": {},
+                    "object": "6080604052600436106100295760003560e01c80630c11dedd1461002e578063cb4774c414610072575b600080fd5b6100706004803603602081101561004457600080fd5b81019080803573ffffffffffffffffffffffffffffffffffffffff16906020019092919050505061009d565b005b34801561007e57600080fd5b50610087610142565b6040518082815260200191505060405180910390f35b8073ffffffffffffffffffffffffffffffffffffffff163460405180600001905060006040518083038185875af1925050503d80600081146100fb576040519150601f19603f3d011682016040523d82523d6000602084013e610100565b606091505b5050507fce93d4582bd495039b68cdab929b01a1df79743d724be1f2a5d00b8a3be1cb7a6001604051808215151515815260200191505060405180910390a150565b6000600190509056fea265627a7a72315820d1c7fb9e9bcb2a7ce5cc66650ee36213bd5c37a250d48727930c78ed9cf3ba1264736f6c634300050b0032",
+                    "opcodes": "PUSH1 0x80 PUSH1 0x40 MSTORE PUSH1 0x4 CALLDATASIZE LT PUSH2 0x29 JUMPI PUSH1 0x0 CALLDATALOAD PUSH1 0xE0 SHR DUP1 PUSH4 0xC11DEDD EQ PUSH2 0x2E JUMPI DUP1 PUSH4 0xCB4774C4 EQ PUSH2 0x72 JUMPI JUMPDEST PUSH1 0x0 DUP1 REVERT JUMPDEST PUSH2 0x70 PUSH1 0x4 DUP1 CALLDATASIZE SUB PUSH1 0x20 DUP2 LT ISZERO PUSH2 0x44 JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST DUP2 ADD SWAP1 DUP1 DUP1 CALLDATALOAD PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND SWAP1 PUSH1 0x20 ADD SWAP1 SWAP3 SWAP2 SWAP1 POP POP POP PUSH2 0x9D JUMP JUMPDEST STOP JUMPDEST CALLVALUE DUP1 ISZERO PUSH2 0x7E JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST POP PUSH2 0x87 PUSH2 0x142 JUMP JUMPDEST PUSH1 0x40 MLOAD DUP1 DUP3 DUP2 MSTORE PUSH1 0x20 ADD SWAP2 POP POP PUSH1 0x40 MLOAD DUP1 SWAP2 SUB SWAP1 RETURN JUMPDEST DUP1 PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND CALLVALUE PUSH1 0x40 MLOAD DUP1 PUSH1 0x0 ADD SWAP1 POP PUSH1 0x0 PUSH1 0x40 MLOAD DUP1 DUP4 SUB DUP2 DUP6 DUP8 GAS CALL SWAP3 POP POP POP RETURNDATASIZE DUP1 PUSH1 0x0 DUP2 EQ PUSH2 0xFB JUMPI PUSH1 0x40 MLOAD SWAP2 POP PUSH1 0x1F NOT PUSH1 0x3F RETURNDATASIZE ADD AND DUP3 ADD PUSH1 0x40 MSTORE RETURNDATASIZE DUP3 MSTORE RETURNDATASIZE PUSH1 0x0 PUSH1 0x20 DUP5 ADD RETURNDATACOPY PUSH2 0x100 JUMP JUMPDEST PUSH1 0x60 SWAP2 POP JUMPDEST POP POP POP PUSH32 0xCE93D4582BD495039B68CDAB929B01A1DF79743D724BE1F2A5D00B8A3BE1CB7A PUSH1 0x1 PUSH1 0x40 MLOAD DUP1 DUP3 ISZERO ISZERO ISZERO ISZERO DUP2 MSTORE PUSH1 0x20 ADD SWAP2 POP POP PUSH1 0x40 MLOAD DUP1 SWAP2 SUB SWAP1 LOG1 POP JUMP JUMPDEST PUSH1 0x0 PUSH1 0x1 SWAP1 POP SWAP1 JUMP INVALID LOG2 PUSH6 0x627A7A723158 KECCAK256 0xd1 0xc7 0xfb SWAP15 SWAP12 0xcb 0x2a PUSH29 0xE5CC66650EE36213BD5C37A250D48727930C78ED9CF3BA1264736F6C63 NUMBER STOP SDIV SIGNEXTEND STOP ORIGIN ",
+                    "sourceMap": "25:299:0:-;;;;;;;;;;;;;;;;;;;;;;;;;;176:146;;;;;;13:2:-1;8:3;5:11;2:2;;;29:1;26;19:12;2:2;176:146:0;;;;;;;;;;;;;;;;;;;:::i;:::-;;112:59;;8:9:-1;5:2;;;30:1;27;20:12;5:2;112:59:0;;;:::i;:::-;;;;;;;;;;;;;;;;;;;176:146;243:9;:14;;264:9;243:35;;;;;;;;;;;;;;;;;;;;;;;14:1:-1;21;16:31;;;;75:4;69:11;64:16;;144:4;140:9;133:4;115:16;111:27;107:43;104:1;100:51;94:4;87:65;169:16;166:1;159:27;225:16;222:1;215:4;212:1;208:12;193:49;7:242;;16:31;36:4;31:9;;7:242;;243:35:0;;293:22;310:4;293:22;;;;;;;;;;;;;;;;;;;;;;176:146;:::o;112:59::-;152:4;167:1;160:8;;112:59;:::o"
+                  }
+                }
+              }
+            }
+          },
+          "errors": [
+            {
+              "component": "general",
+              "formattedMessage": "ganache-weak-original.sol:6:9: Warning: Return value of low-level calls not used.\n        recipient.call.value(msg.value)(\"\");\n        ^---------------------------------^\n",
+              "message": "Return value of low-level calls not used.",
+              "severity": "warning",
+              "sourceLocation": {
+                "end": 278,
+                "file": "ganache-weak-original.sol",
+                "start": 243
+              },
+              "type": "Warning"
+            }
+          ],
+          "sources": {
+            "ganache-weak-original.sol": {
+              "id": 0
+            }
+          }
+        }
+      },
+      "deployment": {
+        "status": "success",
+        "contract_id": "ganache-weak-original",
+        "source_sha256": "1d7df4325930080ee62aad6a5e5fead780bfd2a5027283de417abff99ef2143f",
+        "compilation_status": "success",
+        "compiler_version": "0.5.11",
+        "contract_name": "UncheckedExternalCall",
+        "transaction_hash": "573609590887a07f546013f38bc98ba3192be79cd2abf7474c31e1c7432b497f",
+        "contract_address": "0x4C386243b142aDcB6841698652a8b8B2b2bF3034",
+        "gas_used": 136281,
+        "elapsed_ms": 46.139499987475574,
+        "error": null,
+        "abi_available": true,
+        "bytecode_available": true,
+        "probe_interface": [
+          {
+            "name": "pay",
+            "signature": "pay(address)",
+            "selector": "0x0c11dedd",
+            "inputs": [
+              {
+                "internalType": "address payable",
+                "name": "recipient",
+                "type": "address"
+              }
+            ],
+            "outputs": [],
+            "state_mutability": "payable",
+            "read_only": false,
+            "callable_without_arguments": false
+          },
+          {
+            "name": "label",
+            "signature": "label()",
+            "selector": "0xcb4774c4",
+            "inputs": [],
+            "outputs": [
+              {
+                "internalType": "uint256",
+                "name": "",
+                "type": "uint256"
+              }
+            ],
+            "state_mutability": "pure",
+            "read_only": true,
+            "callable_without_arguments": true
+          }
+        ]
+      },
+      "probes": [
+        {
+          "status": "success",
+          "contract_id": "ganache-weak-original",
+          "source_sha256": "1d7df4325930080ee62aad6a5e5fead780bfd2a5027283de417abff99ef2143f",
+          "contract_name": "UncheckedExternalCall",
+          "contract_address": "0x4C386243b142aDcB6841698652a8b8B2b2bF3034",
+          "probe_id": "abi:label()",
+          "function_name": "label",
+          "function_selector": "0xcb4774c4",
+          "input_arguments": [],
+          "state_mutability": "pure",
+          "estimated_gas": 21277,
+          "gas_estimation_error": null,
+          "actual_gas_used": null,
+          "transaction_hash": null,
+          "return_value": "1",
+          "elapsed_ms": 26.358100003562868,
+          "error": null,
+          "skip_reason": null
+        }
+      ],
+      "receipts": {
+        "deployment": {
+          "transactionHash": "b'W6\\tY\\x08\\x87\\xa0\\x7fT`\\x13\\xf3\\x8b\\xc9\\x8b\\xa3\\x19+\\xe7\\x9c\\xd2\\xab\\xf7GL1\\xe1\\xc7C+I\\x7f'",
+          "transactionIndex": "0",
+          "blockNumber": "1",
+          "blockHash": "b\"Fb\\x95?Q\\x08\\xf5t'w\\xef\\xdc\\x9d\\xb8\\xd7\\xd2\\x025\\xf4\\x86g\\xac\\xe7sFu\\xbe\\xa4\\xbe\\xf5\\xdb\\x12\"",
+          "from": "0xE3a6EeEE9dC015E38a83b0B704608BAA253314CB",
+          "to": "None",
+          "cumulativeGasUsed": "136281",
+          "gasUsed": "136281",
+          "contractAddress": "0x4C386243b142aDcB6841698652a8b8B2b2bF3034",
+          "logs": "[]",
+          "logsBloom": "b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'",
+          "status": "1",
+          "effectiveGasPrice": "1107421875",
+          "type": "2"
+        }
+      },
+      "decision": {
+        "contract_id": "ganache-weak-original",
+        "source_path": "ganache-weak-original.sol",
+        "source_sha256": "1d7df4325930080ee62aad6a5e5fead780bfd2a5027283de417abff99ef2143f",
+        "compiled": true,
+        "compilation_status": "success",
+        "compiler_version": "0.5.11",
+        "compiler_settings": "{\"evm_version\": null, \"optimizer_enabled\": false, \"optimizer_runs\": 200}",
+        "compiler_errors": "",
+        "compiler_warnings": "ganache-weak-original.sol:6:9: Warning: Return value of low-level calls not used.\n        recipient.call.value(msg.value)(\"\");\n        ^---------------------------------^\n",
+        "contract_name": "UncheckedExternalCall",
+        "abi_available": true,
+        "bytecode_available": true,
+        "deployment_status": "success",
+        "deployment_transaction_hash": "573609590887a07f546013f38bc98ba3192be79cd2abf7474c31e1c7432b497f",
+        "deployment_contract_address": "0x4C386243b142aDcB6841698652a8b8B2b2bF3034",
+        "deployment_gas_used": 136281,
+        "deployment_elapsed_ms": 46.139499987475574,
+        "deployment_error": "",
+        "abi_probe_interface": "[{\"callable_without_arguments\": false, \"inputs\": [{\"internalType\": \"address payable\", \"name\": \"recipient\", \"type\": \"address\"}], \"name\": \"pay\", \"outputs\": [], \"read_only\": false, \"selector\": \"0x0c11dedd\", \"signature\": \"pay(address)\", \"state_mutability\": \"payable\"}, {\"callable_without_arguments\": true, \"inputs\": [], \"name\": \"label\", \"outputs\": [{\"internalType\": \"uint256\", \"name\": \"\", \"type\": \"uint256\"}], \"read_only\": true, \"selector\": \"0xcb4774c4\", \"signature\": \"label()\", \"state_mutability\": \"pure\"}]",
+        "probe_results": "[{\"actual_gas_used\": null, \"contract_address\": \"0x4C386243b142aDcB6841698652a8b8B2b2bF3034\", \"contract_id\": \"ganache-weak-original\", \"contract_name\": \"UncheckedExternalCall\", \"elapsed_ms\": 26.358100003562868, \"error\": null, \"estimated_gas\": 21277, \"function_name\": \"label\", \"function_selector\": \"0xcb4774c4\", \"gas_estimation_error\": null, \"input_arguments\": [], \"probe_id\": \"abi:label()\", \"return_value\": \"1\", \"skip_reason\": null, \"source_sha256\": \"1d7df4325930080ee62aad6a5e5fead780bfd2a5027283de417abff99ef2143f\", \"state_mutability\": \"pure\", \"status\": \"success\", \"transaction_hash\": null}]",
+        "rpc_connected": true,
+        "dynamic_ok": true,
+        "estimated_gas": 100.0,
+        "complexity": 1.0,
+        "vulnerability_probability": 0.5,
+        "ml_evidence_available": true,
+        "stage1_risk_score": "",
+        "input_warnings": "[]",
+        "rule_security": 83.749556,
+        "ml_security": 50.0,
+        "gas_security": 99.908883,
+        "complexity_security": 99.706635,
+        "full_security_score": 76.044038,
+        "stage2_deployment_score": 23.955962,
+        "full_decision": "DEPLOY",
+        "full_primary_reason": "policy_threshold_met",
+        "gt_any_vuln": "",
+        "processing_ms": 0.0295,
+        "error": ""
+      },
+      "input_warnings": []
+    },
+    "transaction_probe": [
+      {
+        "status": "success",
+        "contract_id": "ganache-weak-original",
+        "source_sha256": "1d7df4325930080ee62aad6a5e5fead780bfd2a5027283de417abff99ef2143f",
+        "contract_name": "UncheckedExternalCall",
+        "contract_address": "0x4C386243b142aDcB6841698652a8b8B2b2bF3034",
+        "probe_id": "user-selected:pay",
+        "function_name": "pay",
+        "function_selector": "0x0c11dedd",
+        "input_arguments": [
+          "'0x8B8719d1ccfCB17730af98a993bc3f18Acf7c248'"
+        ],
+        "state_mutability": "payable",
+        "estimated_gas": 26569,
+        "gas_estimation_error": null,
+        "actual_gas_used": 25411,
+        "transaction_hash": "3d9610ecd942234e8b9c38ea2991f756ed62e177492928135bfbb1ddfe6d9402",
+        "return_value": null,
+        "elapsed_ms": 24.905199999921024,
+        "error": null,
+        "skip_reason": null
+      }
+    ]
+  },
+  "patched": {
+    "result": {
+      "provenance": "reconstruction_dashboard_new_execution",
+      "timestamp": "2026-11-24T15:56:50.677907+00:00",
+      "environment": "ganache-local",
+      "evm": {
+        "rpc_url": "http://127.0.0.1:8547",
+        "receipt_timeout_seconds": 30.0,
+        "gas_limit": 8000000
+      },
+      "source": "pragma solidity ^0.5.11;\ncontract UncheckedExternalCall {\n    event PaymentAttempted(bool reportedSuccess);\n    function label() external pure returns (uint) { return 1; }\n    function pay(address payable recipient) external payable {\n        (bool sent, ) = recipient.call.value(msg.value)(\"\"); require(sent, \"external call failed\");\n        emit PaymentAttempted(true);\n    }\n}",
+      "source_sha256": "3b2e2f144ac6c47c45c044969c7878bbd11a8f7a3ddd09ee71154e8aaca450d5",
+      "compilation": {
+        "status": "success",
+        "source_name": "ganache-weak-mitigated.sol",
+        "source_sha256": "3b2e2f144ac6c47c45c044969c7878bbd11a8f7a3ddd09ee71154e8aaca450d5",
+        "contract_name": "UncheckedExternalCall",
+        "compiler_version": "0.5.11",
+        "compiler_binary_sha256": "fb8e9f8c3381162da2548cb3115006f7b375844d8a04b97150f4294e7d4228d5",
+        "compiler_settings": {
+          "optimizer_enabled": false,
+          "optimizer_runs": 200,
+          "evm_version": null
+        },
+        "abi": [
+          {
+            "constant": false,
+            "inputs": [
+              {
+                "internalType": "address payable",
+                "name": "recipient",
+                "type": "address"
+              }
+            ],
+            "name": "pay",
+            "outputs": [],
+            "payable": true,
+            "stateMutability": "payable",
+            "type": "function"
+          },
+          {
+            "constant": true,
+            "inputs": [],
+            "name": "label",
+            "outputs": [
+              {
+                "internalType": "uint256",
+                "name": "",
+                "type": "uint256"
+              }
+            ],
+            "payable": false,
+            "stateMutability": "pure",
+            "type": "function"
+          },
+          {
+            "anonymous": false,
+            "inputs": [
+              {
+                "indexed": false,
+                "internalType": "bool",
+                "name": "reportedSuccess",
+                "type": "bool"
+              }
+            ],
+            "name": "PaymentAttempted",
+            "type": "event"
+          }
+        ],
+        "bytecode": "608060405234801561001057600080fd5b506101f7806100206000396000f3fe6080604052600436106100295760003560e01c80630c11dedd1461002e578063cb4774c414610072575b600080fd5b6100706004803603602081101561004457600080fd5b81019080803573ffffffffffffffffffffffffffffffffffffffff16906020019092919050505061009d565b005b34801561007e57600080fd5b506100876101b9565b6040518082815260200191505060405180910390f35b60008173ffffffffffffffffffffffffffffffffffffffff163460405180600001905060006040518083038185875af1925050503d80600081146100fd576040519150601f19603f3d011682016040523d82523d6000602084013e610102565b606091505b5050905080610179576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004018080602001828103825260148152602001807f65787465726e616c2063616c6c206661696c656400000000000000000000000081525060200191505060405180910390fd5b7fce93d4582bd495039b68cdab929b01a1df79743d724be1f2a5d00b8a3be1cb7a6001604051808215151515815260200191505060405180910390a15050565b6000600190509056fea265627a7a723158209d2c745acd825eeac00c83054c7f68b205dc15301491bee0b6733ec62aa84f9064736f6c634300050b0032",
+        "errors": [],
+        "warnings": [],
+        "raw_output": {
+          "contracts": {
+            "ganache-weak-mitigated.sol": {
+              "UncheckedExternalCall": {
+                "abi": [
+                  {
+                    "constant": false,
+                    "inputs": [
+                      {
+                        "internalType": "address payable",
+                        "name": "recipient",
+                        "type": "address"
+                      }
+                    ],
+                    "name": "pay",
+                    "outputs": [],
+                    "payable": true,
+                    "stateMutability": "payable",
+                    "type": "function"
+                  },
+                  {
+                    "constant": true,
+                    "inputs": [],
+                    "name": "label",
+                    "outputs": [
+                      {
+                        "internalType": "uint256",
+                        "name": "",
+                        "type": "uint256"
+                      }
+                    ],
+                    "payable": false,
+                    "stateMutability": "pure",
+                    "type": "function"
+                  },
+                  {
+                    "anonymous": false,
+                    "inputs": [
+                      {
+                        "indexed": false,
+                        "internalType": "bool",
+                        "name": "reportedSuccess",
+                        "type": "bool"
+                      }
+                    ],
+                    "name": "PaymentAttempted",
+                    "type": "event"
+                  }
+                ],
+                "evm": {
+                  "bytecode": {
+                    "linkReferences": {},
+                    "object": "608060405234801561001057600080fd5b506101f7806100206000396000f3fe6080604052600436106100295760003560e01c80630c11dedd1461002e578063cb4774c414610072575b600080fd5b6100706004803603602081101561004457600080fd5b81019080803573ffffffffffffffffffffffffffffffffffffffff16906020019092919050505061009d565b005b34801561007e57600080fd5b506100876101b9565b6040518082815260200191505060405180910390f35b60008173ffffffffffffffffffffffffffffffffffffffff163460405180600001905060006040518083038185875af1925050503d80600081146100fd576040519150601f19603f3d011682016040523d82523d6000602084013e610102565b606091505b5050905080610179576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004018080602001828103825260148152602001807f65787465726e616c2063616c6c206661696c656400000000000000000000000081525060200191505060405180910390fd5b7fce93d4582bd495039b68cdab929b01a1df79743d724be1f2a5d00b8a3be1cb7a6001604051808215151515815260200191505060405180910390a15050565b6000600190509056fea265627a7a723158209d2c745acd825eeac00c83054c7f68b205dc15301491bee0b6733ec62aa84f9064736f6c634300050b0032",
+                    "opcodes": "PUSH1 0x80 PUSH1 0x40 MSTORE CALLVALUE DUP1 ISZERO PUSH2 0x10 JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST POP PUSH2 0x1F7 DUP1 PUSH2 0x20 PUSH1 0x0 CODECOPY PUSH1 0x0 RETURN INVALID PUSH1 0x80 PUSH1 0x40 MSTORE PUSH1 0x4 CALLDATASIZE LT PUSH2 0x29 JUMPI PUSH1 0x0 CALLDATALOAD PUSH1 0xE0 SHR DUP1 PUSH4 0xC11DEDD EQ PUSH2 0x2E JUMPI DUP1 PUSH4 0xCB4774C4 EQ PUSH2 0x72 JUMPI JUMPDEST PUSH1 0x0 DUP1 REVERT JUMPDEST PUSH2 0x70 PUSH1 0x4 DUP1 CALLDATASIZE SUB PUSH1 0x20 DUP2 LT ISZERO PUSH2 0x44 JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST DUP2 ADD SWAP1 DUP1 DUP1 CALLDATALOAD PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND SWAP1 PUSH1 0x20 ADD SWAP1 SWAP3 SWAP2 SWAP1 POP POP POP PUSH2 0x9D JUMP JUMPDEST STOP JUMPDEST CALLVALUE DUP1 ISZERO PUSH2 0x7E JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST POP PUSH2 0x87 PUSH2 0x1B9 JUMP JUMPDEST PUSH1 0x40 MLOAD DUP1 DUP3 DUP2 MSTORE PUSH1 0x20 ADD SWAP2 POP POP PUSH1 0x40 MLOAD DUP1 SWAP2 SUB SWAP1 RETURN JUMPDEST PUSH1 0x0 DUP2 PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND CALLVALUE PUSH1 0x40 MLOAD DUP1 PUSH1 0x0 ADD SWAP1 POP PUSH1 0x0 PUSH1 0x40 MLOAD DUP1 DUP4 SUB DUP2 DUP6 DUP8 GAS CALL SWAP3 POP POP POP RETURNDATASIZE DUP1 PUSH1 0x0 DUP2 EQ PUSH2 0xFD JUMPI PUSH1 0x40 MLOAD SWAP2 POP PUSH1 0x1F NOT PUSH1 0x3F RETURNDATASIZE ADD AND DUP3 ADD PUSH1 0x40 MSTORE RETURNDATASIZE DUP3 MSTORE RETURNDATASIZE PUSH1 0x0 PUSH1 0x20 DUP5 ADD RETURNDATACOPY PUSH2 0x102 JUMP JUMPDEST PUSH1 0x60 SWAP2 POP JUMPDEST POP POP SWAP1 POP DUP1 PUSH2 0x179 JUMPI PUSH1 0x40 MLOAD PUSH32 0x8C379A000000000000000000000000000000000000000000000000000000000 DUP2 MSTORE PUSH1 0x4 ADD DUP1 DUP1 PUSH1 0x20 ADD DUP3 DUP2 SUB DUP3 MSTORE PUSH1 0x14 DUP2 MSTORE PUSH1 0x20 ADD DUP1 PUSH32 0x65787465726E616C2063616C6C206661696C6564000000000000000000000000 DUP2 MSTORE POP PUSH1 0x20 ADD SWAP2 POP POP PUSH1 0x40 MLOAD DUP1 SWAP2 SUB SWAP1 REVERT JUMPDEST PUSH32 0xCE93D4582BD495039B68CDAB929B01A1DF79743D724BE1F2A5D00B8A3BE1CB7A PUSH1 0x1 PUSH1 0x40 MLOAD DUP1 DUP3 ISZERO ISZERO ISZERO ISZERO DUP2 MSTORE PUSH1 0x20 ADD SWAP2 POP POP PUSH1 0x40 MLOAD DUP1 SWAP2 SUB SWAP1 LOG1 POP POP JUMP JUMPDEST PUSH1 0x0 PUSH1 0x1 SWAP1 POP SWAP1 JUMP INVALID LOG2 PUSH6 0x627A7A723158 KECCAK256 SWAP14 0x2c PUSH21 0x5ACD825EEAC00C83054C7F68B205DC15301491BEE0 0xb6 PUSH20 0x3EC62AA84F9064736F6C634300050B0032000000 ",
+                    "sourceMap": "25:354:0:-;;;;8:9:-1;5:2;;;30:1;27;20:12;5:2;25:354:0;;;;;;;"
+                  },
+                  "deployedBytecode": {
+                    "linkReferences": {},
+                    "object": "6080604052600436106100295760003560e01c80630c11dedd1461002e578063cb4774c414610072575b600080fd5b6100706004803603602081101561004457600080fd5b81019080803573ffffffffffffffffffffffffffffffffffffffff16906020019092919050505061009d565b005b34801561007e57600080fd5b506100876101b9565b6040518082815260200191505060405180910390f35b60008173ffffffffffffffffffffffffffffffffffffffff163460405180600001905060006040518083038185875af1925050503d80600081146100fd576040519150601f19603f3d011682016040523d82523d6000602084013e610102565b606091505b5050905080610179576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004018080602001828103825260148152602001807f65787465726e616c2063616c6c206661696c656400000000000000000000000081525060200191505060405180910390fd5b7fce93d4582bd495039b68cdab929b01a1df79743d724be1f2a5d00b8a3be1cb7a6001604051808215151515815260200191505060405180910390a15050565b6000600190509056fea265627a7a723158209d2c745acd825eeac00c83054c7f68b205dc15301491bee0b6733ec62aa84f9064736f6c634300050b0032",
+                    "opcodes": "PUSH1 0x80 PUSH1 0x40 MSTORE PUSH1 0x4 CALLDATASIZE LT PUSH2 0x29 JUMPI PUSH1 0x0 CALLDATALOAD PUSH1 0xE0 SHR DUP1 PUSH4 0xC11DEDD EQ PUSH2 0x2E JUMPI DUP1 PUSH4 0xCB4774C4 EQ PUSH2 0x72 JUMPI JUMPDEST PUSH1 0x0 DUP1 REVERT JUMPDEST PUSH2 0x70 PUSH1 0x4 DUP1 CALLDATASIZE SUB PUSH1 0x20 DUP2 LT ISZERO PUSH2 0x44 JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST DUP2 ADD SWAP1 DUP1 DUP1 CALLDATALOAD PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND SWAP1 PUSH1 0x20 ADD SWAP1 SWAP3 SWAP2 SWAP1 POP POP POP PUSH2 0x9D JUMP JUMPDEST STOP JUMPDEST CALLVALUE DUP1 ISZERO PUSH2 0x7E JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST POP PUSH2 0x87 PUSH2 0x1B9 JUMP JUMPDEST PUSH1 0x40 MLOAD DUP1 DUP3 DUP2 MSTORE PUSH1 0x20 ADD SWAP2 POP POP PUSH1 0x40 MLOAD DUP1 SWAP2 SUB SWAP1 RETURN JUMPDEST PUSH1 0x0 DUP2 PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND CALLVALUE PUSH1 0x40 MLOAD DUP1 PUSH1 0x0 ADD SWAP1 POP PUSH1 0x0 PUSH1 0x40 MLOAD DUP1 DUP4 SUB DUP2 DUP6 DUP8 GAS CALL SWAP3 POP POP POP RETURNDATASIZE DUP1 PUSH1 0x0 DUP2 EQ PUSH2 0xFD JUMPI PUSH1 0x40 MLOAD SWAP2 POP PUSH1 0x1F NOT PUSH1 0x3F RETURNDATASIZE ADD AND DUP3 ADD PUSH1 0x40 MSTORE RETURNDATASIZE DUP3 MSTORE RETURNDATASIZE PUSH1 0x0 PUSH1 0x20 DUP5 ADD RETURNDATACOPY PUSH2 0x102 JUMP JUMPDEST PUSH1 0x60 SWAP2 POP JUMPDEST POP POP SWAP1 POP DUP1 PUSH2 0x179 JUMPI PUSH1 0x40 MLOAD PUSH32 0x8C379A000000000000000000000000000000000000000000000000000000000 DUP2 MSTORE PUSH1 0x4 ADD DUP1 DUP1 PUSH1 0x20 ADD DUP3 DUP2 SUB DUP3 MSTORE PUSH1 0x14 DUP2 MSTORE PUSH1 0x20 ADD DUP1 PUSH32 0x65787465726E616C2063616C6C206661696C6564000000000000000000000000 DUP2 MSTORE POP PUSH1 0x20 ADD SWAP2 POP POP PUSH1 0x40 MLOAD DUP1 SWAP2 SUB SWAP1 REVERT JUMPDEST PUSH32 0xCE93D4582BD495039B68CDAB929B01A1DF79743D724BE1F2A5D00B8A3BE1CB7A PUSH1 0x1 PUSH1 0x40 MLOAD DUP1 DUP3 ISZERO ISZERO ISZERO ISZERO DUP2 MSTORE PUSH1 0x20 ADD SWAP2 POP POP PUSH1 0x40 MLOAD DUP1 SWAP2 SUB SWAP1 LOG1 POP POP JUMP JUMPDEST PUSH1 0x0 PUSH1 0x1 SWAP1 POP SWAP1 JUMP INVALID LOG2 PUSH6 0x627A7A723158 KECCAK256 SWAP14 0x2c PUSH21 0x5ACD825EEAC00C83054C7F68B205DC15301491BEE0 0xb6 PUSH20 0x3EC62AA84F9064736F6C634300050B0032000000 ",
+                    "sourceMap": "25:354:0:-;;;;;;;;;;;;;;;;;;;;;;;;;;176:201;;;;;;13:2:-1;8:3;5:11;2:2;;;29:1;26;19:12;2:2;176:201:0;;;;;;;;;;;;;;;;;;;:::i;:::-;;112:59;;8:9:-1;5:2;;;30:1;27;20:12;5:2;112:59:0;;;:::i;:::-;;;;;;;;;;;;;;;;;;;176:201;244:9;259;:14;;280:9;259:35;;;;;;;;;;;;;;;;;;;;;;;14:1:-1;21;16:31;;;;75:4;69:11;64:16;;144:4;140:9;133:4;115:16;111:27;107:43;104:1;100:51;94:4;87:65;169:16;166:1;159:27;225:16;222:1;215:4;212:1;208:12;193:49;7:242;;16:31;36:4;31:9;;7:242;;243:51:0;;;304:4;296:37;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;348:22;365:4;348:22;;;;;;;;;;;;;;;;;;;;;;176:201;;:::o;112:59::-;152:4;167:1;160:8;;112:59;:::o"
+                  }
+                }
+              }
+            }
+          },
+          "sources": {
+            "ganache-weak-mitigated.sol": {
+              "id": 0
+            }
+          }
+        }
+      },
+      "deployment": {
+        "status": "success",
+        "contract_id": "ganache-weak-mitigated",
+        "source_sha256": "3b2e2f144ac6c47c45c044969c7878bbd11a8f7a3ddd09ee71154e8aaca450d5",
+        "compilation_status": "success",
+        "compiler_version": "0.5.11",
+        "contract_name": "UncheckedExternalCall",
+        "transaction_hash": "2cd23893f82613c6827f61b700df9addfcec0b0a1a4b0068257f3e3dd470f190",
+        "contract_address": "0x2Bb551fCa92c8D678Ed325047252225EEB06892f",
+        "gas_used": 161537,
+        "elapsed_ms": 22.19600003445521,
+        "error": null,
+        "abi_available": true,
+        "bytecode_available": true,
+        "probe_interface": [
+          {
+            "name": "pay",
+            "signature": "pay(address)",
+            "selector": "0x0c11dedd",
+            "inputs": [
+              {
+                "internalType": "address payable",
+                "name": "recipient",
+                "type": "address"
+              }
+            ],
+            "outputs": [],
+            "state_mutability": "payable",
+            "read_only": false,
+            "callable_without_arguments": false
+          },
+          {
+            "name": "label",
+            "signature": "label()",
+            "selector": "0xcb4774c4",
+            "inputs": [],
+            "outputs": [
+              {
+                "internalType": "uint256",
+                "name": "",
+                "type": "uint256"
+              }
+            ],
+            "state_mutability": "pure",
+            "read_only": true,
+            "callable_without_arguments": true
+          }
+        ]
+      },
+      "probes": [
+        {
+          "status": "success",
+          "contract_id": "ganache-weak-mitigated",
+          "source_sha256": "3b2e2f144ac6c47c45c044969c7878bbd11a8f7a3ddd09ee71154e8aaca450d5",
+          "contract_name": "UncheckedExternalCall",
+          "contract_address": "0x2Bb551fCa92c8D678Ed325047252225EEB06892f",
+          "probe_id": "abi:label()",
+          "function_name": "label",
+          "function_selector": "0xcb4774c4",
+          "input_arguments": [],
+          "state_mutability": "pure",
+          "estimated_gas": 21277,
+          "gas_estimation_error": null,
+          "actual_gas_used": null,
+          "transaction_hash": null,
+          "return_value": "1",
+          "elapsed_ms": 19.63130000513047,
+          "error": null,
+          "skip_reason": null
+        }
+      ],
+      "receipts": {
+        "deployment": {
+          "transactionHash": "b',\\xd28\\x93\\xf8&\\x13\\xc6\\x82\\x7fa\\xb7\\x00\\xdf\\x9a\\xdd\\xfc\\xec\\x0b\\n\\x1aK\\x00h%\\x7f>=\\xd4p\\xf1\\x90'",
+          "transactionIndex": "0",
+          "blockNumber": "1",
+          "blockHash": "b'\\xfd\\\\Hv\\xa7\\xca\\x05\\x86\\xb3\\x13\\x9bLR:\\xad\\xb7\\x93(P\\xcb\\xdan\\x80\\x00FJ\\x96h\\x80\\xd7\\x9b\\xe1'",
+          "from": "0x84Beba3E50edd129C00D38d265Fd328C85393081",
+          "to": "None",
+          "cumulativeGasUsed": "161537",
+          "gasUsed": "161537",
+          "contractAddress": "0x2Bb551fCa92c8D678Ed325047252225EEB06892f",
+          "logs": "[]",
+          "logsBloom": "b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'",
+          "status": "1",
+          "effectiveGasPrice": "1107421875",
+          "type": "2"
+        }
+      },
+      "decision": {
+        "contract_id": "ganache-weak-mitigated",
+        "source_path": "ganache-weak-mitigated.sol",
+        "source_sha256": "3b2e2f144ac6c47c45c044969c7878bbd11a8f7a3ddd09ee71154e8aaca450d5",
+        "compiled": true,
+        "compilation_status": "success",
+        "compiler_version": "0.5.11",
+        "compiler_settings": "{\"evm_version\": null, \"optimizer_enabled\": false, \"optimizer_runs\": 200}",
+        "compiler_errors": "",
+        "compiler_warnings": "",
+        "contract_name": "UncheckedExternalCall",
+        "abi_available": true,
+        "bytecode_available": true,
+        "deployment_status": "success",
+        "deployment_transaction_hash": "2cd23893f82613c6827f61b700df9addfcec0b0a1a4b0068257f3e3dd470f190",
+        "deployment_contract_address": "0x2Bb551fCa92c8D678Ed325047252225EEB06892f",
+        "deployment_gas_used": 161537,
+        "deployment_elapsed_ms": 22.19600003445521,
+        "deployment_error": "",
+        "abi_probe_interface": "[{\"callable_without_arguments\": false, \"inputs\": [{\"internalType\": \"address payable\", \"name\": \"recipient\", \"type\": \"address\"}], \"name\": \"pay\", \"outputs\": [], \"read_only\": false, \"selector\": \"0x0c11dedd\", \"signature\": \"pay(address)\", \"state_mutability\": \"payable\"}, {\"callable_without_arguments\": true, \"inputs\": [], \"name\": \"label\", \"outputs\": [{\"internalType\": \"uint256\", \"name\": \"\", \"type\": \"uint256\"}], \"read_only\": true, \"selector\": \"0xcb4774c4\", \"signature\": \"label()\", \"state_mutability\": \"pure\"}]",
+        "probe_results": "[{\"actual_gas_used\": null, \"contract_address\": \"0x2Bb551fCa92c8D678Ed325047252225EEB06892f\", \"contract_id\": \"ganache-weak-mitigated\", \"contract_name\": \"UncheckedExternalCall\", \"elapsed_ms\": 19.63130000513047, \"error\": null, \"estimated_gas\": 21277, \"function_name\": \"label\", \"function_selector\": \"0xcb4774c4\", \"gas_estimation_error\": null, \"input_arguments\": [], \"probe_id\": \"abi:label()\", \"return_value\": \"1\", \"skip_reason\": null, \"source_sha256\": \"3b2e2f144ac6c47c45c044969c7878bbd11a8f7a3ddd09ee71154e8aaca450d5\", \"state_mutability\": \"pure\", \"status\": \"success\", \"transaction_hash\": null}]",
+        "rpc_connected": true,
+        "dynamic_ok": true,
+        "estimated_gas": 100.0,
+        "complexity": 1.0,
+        "vulnerability_probability": 0.5,
+        "ml_evidence_available": true,
+        "stage1_risk_score": "",
+        "input_warnings": "[]",
+        "rule_security": 83.749556,
+        "ml_security": 50.0,
+        "gas_security": 99.908883,
+        "complexity_security": 99.706635,
+        "full_security_score": 76.044038,
+        "stage2_deployment_score": 23.955962,
+        "full_decision": "DEPLOY",
+        "full_primary_reason": "policy_threshold_met",
+        "gt_any_vuln": "",
+        "processing_ms": 0.026,
+        "error": ""
+      },
+      "input_warnings": []
+    },
+    "transaction_probe": [
+      {
+        "status": "success",
+        "contract_id": "ganache-weak-mitigated",
+        "source_sha256": "3b2e2f144ac6c47c45c044969c7878bbd11a8f7a3ddd09ee71154e8aaca450d5",
+        "contract_name": "UncheckedExternalCall",
+        "contract_address": "0x2Bb551fCa92c8D678Ed325047252225EEB06892f",
+        "probe_id": "user-selected:pay",
+        "function_name": "pay",
+        "function_selector": "0x0c11dedd",
+        "input_arguments": [
+          "'0xf589956d12CA82fa6d8e655c7ae88cC48856F060'"
+        ],
+        "state_mutability": "payable",
+        "estimated_gas": 26572,
+        "gas_estimation_error": null,
+        "actual_gas_used": 25436,
+        "transaction_hash": "bc09002787890f1d7eb17e0269a8b5cba27910ca6925a0d92827346a87832d44",
+        "return_value": null,
+        "elapsed_ms": 22.26430003065616,
+        "error": null,
+        "skip_reason": null
+      }
+    ]
+  },
+  "comparison": [
+    {
+      "measurement": "Compilation",
+      "original": "success",
+      "mitigated": "success"
+    },
+    {
+      "measurement": "Deployment",
+      "original": "success",
+      "mitigated": "success"
+    },
+    {
+      "measurement": "Runtime probes",
+      "original": [
+        {
+          "status": "success",
+          "contract_id": "ganache-weak-original",
+          "source_sha256": "1d7df4325930080ee62aad6a5e5fead780bfd2a5027283de417abff99ef2143f",
+          "contract_name": "UncheckedExternalCall",
+          "contract_address": "0x4C386243b142aDcB6841698652a8b8B2b2bF3034",
+          "probe_id": "abi:label()",
+          "function_name": "label",
+          "function_selector": "0xcb4774c4",
+          "input_arguments": [],
+          "state_mutability": "pure",
+          "estimated_gas": 21277,
+          "gas_estimation_error": null,
+          "actual_gas_used": null,
+          "transaction_hash": null,
+          "return_value": "1",
+          "elapsed_ms": 26.358100003562868,
+          "error": null,
+          "skip_reason": null
+        },
+        {
+          "status": "success",
+          "contract_id": "ganache-weak-original",
+          "source_sha256": "1d7df4325930080ee62aad6a5e5fead780bfd2a5027283de417abff99ef2143f",
+          "contract_name": "UncheckedExternalCall",
+          "contract_address": "0x4C386243b142aDcB6841698652a8b8B2b2bF3034",
+          "probe_id": "user-selected:pay",
+          "function_name": "pay",
+          "function_selector": "0x0c11dedd",
+          "input_arguments": [
+            "'0x8B8719d1ccfCB17730af98a993bc3f18Acf7c248'"
+          ],
+          "state_mutability": "payable",
+          "estimated_gas": 26569,
+          "gas_estimation_error": null,
+          "actual_gas_used": 25411,
+          "transaction_hash": "3d9610ecd942234e8b9c38ea2991f756ed62e177492928135bfbb1ddfe6d9402",
+          "return_value": null,
+          "elapsed_ms": 24.905199999921024,
+          "error": null,
+          "skip_reason": null
+        }
+      ],
+      "mitigated": [
+        {
+          "status": "success",
+          "contract_id": "ganache-weak-mitigated",
+          "source_sha256": "3b2e2f144ac6c47c45c044969c7878bbd11a8f7a3ddd09ee71154e8aaca450d5",
+          "contract_name": "UncheckedExternalCall",
+          "contract_address": "0x2Bb551fCa92c8D678Ed325047252225EEB06892f",
+          "probe_id": "abi:label()",
+          "function_name": "label",
+          "function_selector": "0xcb4774c4",
+          "input_arguments": [],
+          "state_mutability": "pure",
+          "estimated_gas": 21277,
+          "gas_estimation_error": null,
+          "actual_gas_used": null,
+          "transaction_hash": null,
+          "return_value": "1",
+          "elapsed_ms": 19.63130000513047,
+          "error": null,
+          "skip_reason": null
+        },
+        {
+          "status": "success",
+          "contract_id": "ganache-weak-mitigated",
+          "source_sha256": "3b2e2f144ac6c47c45c044969c7878bbd11a8f7a3ddd09ee71154e8aaca450d5",
+          "contract_name": "UncheckedExternalCall",
+          "contract_address": "0x2Bb551fCa92c8D678Ed325047252225EEB06892f",
+          "probe_id": "user-selected:pay",
+          "function_name": "pay",
+          "function_selector": "0x0c11dedd",
+          "input_arguments": [
+            "'0xf589956d12CA82fa6d8e655c7ae88cC48856F060'"
+          ],
+          "state_mutability": "payable",
+          "estimated_gas": 26572,
+          "gas_estimation_error": null,
+          "actual_gas_used": 25436,
+          "transaction_hash": "bc09002787890f1d7eb17e0269a8b5cba27910ca6925a0d92827346a87832d44",
+          "return_value": null,
+          "elapsed_ms": 22.26430003065616,
+          "error": null,
+          "skip_reason": null
+        }
+      ]
+    },
+    {
+      "measurement": "Gas consumption",
+      "original": 136281,
+      "mitigated": 161537
+    },
+    {
+      "measurement": "Reverts/errors",
+      "original": "",
+      "mitigated": ""
+    },
+    {
+      "measurement": "Events",
+      "original": [
+        {
+          "transactionHash": "b'=\\x96\\x10\\xec\\xd9B#N\\x8b\\x9c8\\xea)\\x91\\xf7V\\xedb\\xe1wI)(\\x13[\\xfb\\xb1\\xdd\\xfem\\x94\\x02'",
+          "transactionIndex": 0,
+          "blockNumber": 2,
+          "blockHash": "b'\\x96A\\x7f\\xc9#\\x81\\xdb_\\x82\\x89\\x87\\x03\\x1c]\\x87l\\x9fT\\xcbYj\\xaf\\xeb\\xf2B#\\xffQe\\xa3E%'",
+          "from": "0xE3a6EeEE9dC015E38a83b0B704608BAA253314CB",
+          "to": "0x4C386243b142aDcB6841698652a8b8B2b2bF3034",
+          "cumulativeGasUsed": 25411,
+          "gasUsed": 25411,
+          "contractAddress": null,
+          "logs": [
+            "AttributeDict({'address': '0x4C386243b142aDcB6841698652a8b8B2b2bF3034', 'blockHash': HexBytes('0x96417fc92381db5f828987031c5d876c9f54cb596aafebf24223ff5165a34525'), 'blockNumber': 2, 'data': HexBytes('0x0000000000000000000000000000000000000000000000000000000000000001'), 'logIndex': 0, 'removed': False, 'topics': [HexBytes('0xce93d4582bd495039b68cdab929b01a1df79743d724be1f2a5d00b8a3be1cb7a')], 'transactionHash': HexBytes('0x3d9610ecd942234e8b9c38ea2991f756ed62e177492928135bfbb1ddfe6d9402'), 'transactionIndex': 0})"
+          ],
+          "logsBloom": "b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x01\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x08\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00 \\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x04\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x04\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x80\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'",
+          "status": 1,
+          "effectiveGasPrice": 973710408,
+          "type": 2
+        }
+      ],
+      "mitigated": [
+        {
+          "transactionHash": "b\"\\xbc\\t\\x00'\\x87\\x89\\x0f\\x1d~\\xb1~\\x02i\\xa8\\xb5\\xcb\\xa2y\\x10\\xcai%\\xa0\\xd9('4j\\x87\\x83-D\"",
+          "transactionIndex": 0,
+          "blockNumber": 2,
+          "blockHash": "b'\\x1d\\x82O\\x91#nv\\x9c\\x17\\x98\\xa5x\\x96\\x1f\\xc8\\xe6=\\xca]D\\xdd\\x91\\x1d\\x9e\\xb8\\x8f\\xdf\\xa2\\x8aI,T'",
+          "from": "0x84Beba3E50edd129C00D38d265Fd328C85393081",
+          "to": "0x2Bb551fCa92c8D678Ed325047252225EEB06892f",
+          "cumulativeGasUsed": 25436,
+          "gasUsed": 25436,
+          "contractAddress": null,
+          "logs": [
+            "AttributeDict({'address': '0x2Bb551fCa92c8D678Ed325047252225EEB06892f', 'blockHash': HexBytes('0x1d824f91236e769c1798a578961fc8e63dca5d44dd911d9eb88fdfa28a492c54'), 'blockNumber': 2, 'data': HexBytes('0x0000000000000000000000000000000000000000000000000000000000000001'), 'logIndex': 0, 'removed': False, 'topics': [HexBytes('0xce93d4582bd495039b68cdab929b01a1df79743d724be1f2a5d00b8a3be1cb7a')], 'transactionHash': HexBytes('0xbc09002787890f1d7eb17e0269a8b5cba27910ca6925a0d92827346a87832d44'), 'transactionIndex': 0})"
+          ],
+          "logsBloom": "b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x01\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x08\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x10\\x00\\x00\\x10\\x00\\x00\\x04\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x80\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'",
+          "status": 1,
+          "effectiveGasPrice": 974584441,
+          "type": 2
+        }
+      ]
+    },
+    {
+      "measurement": "Stage-2 score",
+      "original": 23.955962,
+      "mitigated": 23.955962
+    },
+    {
+      "measurement": "Mediator decision",
+      "original": "DEPLOY",
+      "mitigated": "DEPLOY"
+    }
+  ],
+  "limitation": "Comparable successful local transactions and compilation do not prove that the mitigation fixes every security property or preserves business semantics."
+}
