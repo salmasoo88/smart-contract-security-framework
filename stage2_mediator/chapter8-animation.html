@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S3-Guard Chapter 8 — Stage 2 Mediator</title>
+  <style>
+    :root {
+      --ink: #eaf0ff;
+      --muted: #9cadcc;
+      --navy: #09142d;
+      --panel: #101f40;
+      --line: #29436e;
+      --blue: #51b7ff;
+      --purple: #af8cff;
+      --green: #48d597;
+      --amber: #ffba57;
+      --red: #ff7185;
+      --shadow: 0 18px 60px rgba(0,0,0,.32);
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; min-width:320px; color:var(--ink); font-family:Inter,Segoe UI,Arial,sans-serif; background:radial-gradient(circle at 15% 0%,#183b72 0,var(--navy) 38%,#050a17 100%); }
+    .shell { width:min(1200px,96vw); margin:0 auto; padding:32px 0 40px; }
+    header { display:flex; justify-content:space-between; gap:24px; align-items:flex-start; margin-bottom:22px; }
+    h1 { font-size:clamp(25px,4vw,42px); margin:0; letter-spacing:-.04em; }
+    .eyebrow { color:var(--blue); font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.12em; margin:0 0 9px; }
+    .subtitle { max-width:720px; margin:10px 0 0; color:var(--muted); line-height:1.55; }
+    .tag { background:rgba(81,183,255,.13); color:#bde5ff; border:1px solid rgba(81,183,255,.32); border-radius:999px; padding:8px 12px; font-size:12px; white-space:nowrap; }
+    .stage { position:relative; overflow:hidden; min-height:560px; border:1px solid rgba(143,180,235,.19); border-radius:22px; background:linear-gradient(145deg,rgba(16,31,64,.9),rgba(8,17,37,.9)); box-shadow:var(--shadow); }
+    .grid { position:absolute; inset:0; opacity:.2; background-image:linear-gradient(rgba(127,181,255,.23) 1px,transparent 1px),linear-gradient(90deg,rgba(127,181,255,.23) 1px,transparent 1px); background-size:42px 42px; mask-image:linear-gradient(to bottom,black,transparent); }
+    .route { position:absolute; top:250px; left:7%; right:7%; height:4px; border-radius:99px; background:linear-gradient(90deg,var(--blue),var(--purple),var(--green),var(--amber),var(--red)); opacity:.72; }
+    .stations { position:relative; z-index:1; display:grid; grid-template-columns:repeat(8,1fr); gap:8px; padding:92px 30px 0; }
+    .station { position:relative; min-height:220px; text-align:center; opacity:.31; transform:translateY(10px); transition:opacity .4s,transform .4s; }
+    .station.active { opacity:1; transform:translateY(0); }
+    .station.done { opacity:.72; }
+    .node { width:64px; height:64px; border-radius:18px; display:grid; place-items:center; margin:0 auto 13px; color:#fff; background:#13264d; border:1px solid #315489; box-shadow:0 8px 25px rgba(0,0,0,.22); font-weight:800; font-size:20px; }
+    .station.active .node { border-color:var(--blue); box-shadow:0 0 0 7px rgba(81,183,255,.12),0 10px 34px rgba(81,183,255,.23); }
+    .station:nth-child(2) .node,.station:nth-child(3) .node { color:#ebddff; }
+    .station:nth-child(2).active .node,.station:nth-child(3).active .node { border-color:var(--purple); box-shadow:0 0 0 7px rgba(175,140,255,.12),0 10px 34px rgba(175,140,255,.23); }
+    .station:nth-child(4).active .node,.station:nth-child(5).active .node { border-color:var(--green); box-shadow:0 0 0 7px rgba(72,213,151,.12),0 10px 34px rgba(72,213,151,.23); }
+    .station:nth-child(6).active .node { border-color:var(--amber); box-shadow:0 0 0 7px rgba(255,186,87,.12),0 10px 34px rgba(255,186,87,.23); }
+    .station:nth-child(7).active .node,.station:nth-child(8).active .node { border-color:var(--red); box-shadow:0 0 0 7px rgba(255,113,133,.12),0 10px 34px rgba(255,113,133,.23); }
+    .station h2 { font-size:13px; margin:0 0 7px; line-height:1.28; }
+    .station p { color:var(--muted); margin:0 auto; max-width:128px; font-size:11px; line-height:1.45; }
+    .token { position:absolute; z-index:3; top:228px; left:calc(7% - 16px); width:36px; height:36px; display:grid; place-items:center; border-radius:12px; background:linear-gradient(145deg,#7cd5ff,#5365ff); box-shadow:0 0 0 7px rgba(81,183,255,.14),0 10px 25px rgba(0,0,0,.4); transition:left .75s cubic-bezier(.22,1,.36,1),background .4s; font-size:17px; }
+    .detail { position:relative; z-index:2; margin:46px 30px 30px; min-height:146px; padding:22px 24px; border-radius:16px; border:1px solid rgba(167,198,243,.18); background:rgba(5,12,28,.55); display:grid; grid-template-columns:150px 1fr; gap:22px; align-items:center; }
+    .step-number { color:var(--blue); font-size:13px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+    .detail h3 { margin:4px 0 0; font-size:20px; }
+    .detail-main { animation:enter .38s ease both; }
+    .detail-main p { margin:7px 0 0; color:#c4d1e8; line-height:1.5; }
+    .evidence { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .chip { border-radius:999px; padding:5px 9px; font-size:12px; background:rgba(119,160,221,.13); color:#cbdcf7; border:1px solid rgba(119,160,221,.25); }
+    .chip.good { background:rgba(72,213,151,.12); border-color:rgba(72,213,151,.32); color:#a9f2ce; }
+    .chip.warn { background:rgba(255,186,87,.12); border-color:rgba(255,186,87,.32); color:#ffe0a9; }
+    .chip.risk { background:rgba(255,113,133,.12); border-color:rgba(255,113,133,.32); color:#ffc2cc; }
+    .controls { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-top:18px; }
+    button { font:inherit; color:var(--ink); background:#182d58; border:1px solid #38588e; border-radius:11px; padding:10px 14px; cursor:pointer; transition:transform .15s,background .15s; }
+    button:hover { transform:translateY(-1px); background:#214073; }
+    button.primary { background:var(--blue); color:#07152c; border-color:var(--blue); font-weight:800; }
+    .progress { flex:1 1 180px; height:8px; border-radius:99px; overflow:hidden; background:#182746; }
+    .progress > i { display:block; height:100%; width:12.5%; border-radius:99px; background:linear-gradient(90deg,var(--blue),var(--purple),var(--green),var(--amber),var(--red)); transition:width .5s ease; }
+    .counter { min-width:70px; color:var(--muted); text-align:right; font-variant-numeric:tabular-nums; }
+    .disclaimer { margin:15px 3px 0; color:var(--muted); font-size:12px; line-height:1.5; }
+    @keyframes enter { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+    @media (max-width:850px) { .stage{min-height:650px}.stations{grid-template-columns:repeat(4,1fr);padding-top:55px}.route{display:none}.token{display:none}.station{min-height:145px}.station p{max-width:145px}.detail{margin-top:22px} }
+    @media (max-width:520px) { header{display:block}.tag{display:inline-block;margin-top:14px}.stations{grid-template-columns:repeat(2,1fr);padding:28px 16px 0}.station{min-height:132px}.detail{margin:12px 16px 16px;grid-template-columns:1fr;gap:4px;padding:18px}.stage{min-height:760px}.controls{padding:0 2px}.counter{order:4} }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <p class="eyebrow">S3-Guard · Chapter 8</p>
+        <h1>From Solidity source to a deployment recommendation</h1>
+        <p class="subtitle">A bounded, traceable local-runtime mediation workflow. Use the controls to pause, replay, or explain each stage in a viva presentation.</p>
+      </div>
+      <span class="tag">Reconstructed process explainer</span>
+    </header>
+
+    <section class="stage" aria-label="Animated Stage 2 mediator workflow">
+      <div class="grid" aria-hidden="true"></div>
+      <div class="route" aria-hidden="true"></div>
+      <div class="token" id="token" aria-hidden="true">◆</div>
+      <div class="stations" id="stations">
+        <article class="station"><div class="node">{ }</div><h2>Solidity source</h2><p>Source and stable SHA-256 identity.</p></article>
+        <article class="station"><div class="node">S1</div><h2>Stage 1 evidence</h2><p>ML, static and structural evidence—when supplied.</p></article>
+        <article class="station"><div class="node">⌁</div><h2>Compiler selection</h2><p>Pragma-aware compatible solc selection.</p></article>
+        <article class="station"><div class="node">ABI</div><h2>Compile</h2><p>ABI, bytecode, warnings and errors.</p></article>
+        <article class="station"><div class="node">EVM</div><h2>Local deployment</h2><p>Isolated Ganache/EVM transaction.</p></article>
+        <article class="station"><div class="node">ƒ</div><h2>Bounded probes</h2><p>Only ABI-supported, safe configured calls.</p></article>
+        <article class="station"><div class="node">Σ</div><h2>Evidence record</h2><p>Gas, receipt, events, reverts and errors.</p></article>
+        <article class="station"><div class="node">→</div><h2>Mediator policy</h2><p>DEPLOY, REVIEW or REJECT recommendation.</p></article>
+      </div>
+      <section class="detail" aria-live="polite">
+        <div><div class="step-number" id="stepNumber">Step 1 of 8</div><h3 id="stepTitle">Solidity source</h3></div>
+        <div class="detail-main" id="detailMain"></div>
+      </section>
+    </section>
+    <div class="controls" aria-label="Animation controls">
+      <button class="primary" id="play" type="button">Pause</button>
+      <button id="previous" type="button">Previous</button>
+      <button id="next" type="button">Next</button>
+      <button id="replay" type="button">Replay</button>
+      <div class="progress" aria-label="Animation progress"><i id="progressFill"></i></div>
+      <output class="counter" id="counter">01 / 08</output>
+    </div>
+    <p class="disclaimer">This animation explains the reconstructed Chapter 8 workflow. Compilation, deployment and probe feasibility are operational observations—not vulnerability labels or proof of safety. Missing ML evidence remains missing; it is not invented.</p>
+  </main>
+  <script>
+    (() => {
+      const steps = [
+        { title:'Solidity source', text:'A submitted Solidity source file enters with a stable contract identifier, original path and SHA-256 source hash. The source is never silently rewritten.', chips:['contract ID','source path','SHA-256'], colour:'blue' },
+        { title:'Stage 1 evidence — if available', text:'The mediator may receive classifier probability, explicit static severity/counts, complexity and archived Stage-1 risk evidence. Absent evidence is recorded as absent, not replaced with a prediction.', chips:['ML probability: optional','static findings: optional','complexity: optional'], colour:'purple' },
+        { title:'Pragma-aware compiler selection', text:'The compiler layer reads Solidity pragma constraints and only selects an installed compatible solc version. An unavailable or incompatible compiler is a feasibility outcome, not a vulnerability.', chips:['pragma constraints','solc version','settings & provenance'], colour:'purple' },
+        { title:'Compilation produces executable artefacts', text:'A successful compilation extracts ABI and bytecode and retains compiler warnings/errors. A failure remains distinct from an EVM deployment failure.', chips:['ABI','bytecode','warnings/errors'], colour:'purple' },
+        { title:'Deploy on an isolated local EVM', text:'Bytecode is deployed only to a loopback local chain such as Ganache. The deployment receipt records status, transaction hash, address, gas used and execution errors.', chips:['transaction receipt','contract address','actual gas'], colour:'green' },
+        { title:'Run bounded, ABI-derived probes', text:'The automatic reconstruction selects unique no-argument view/pure ABI functions only. For example, owner() has selector 0x8da5cb5b and is called with eth_call, not a state-changing transaction.', chips:['owner() → 0x8da5cb5b','read-only eth_call','skips recorded'], colour:'amber' },
+        { title:'Collect traceable runtime evidence', text:'Each probe preserves contract ID, source hash, function signature/selector, status, estimated gas, actual gas where applicable, result, revert or skip reason.', chips:['estimated ≠ actual gas','events / reverts','CSV + JSON records'], colour:'amber' },
+        { title:'Apply the explicit mediator policy', text:'Policy combines available rule-side, ML-side, gas and complexity components with feasibility gates. The output is a deployment-support recommendation: DEPLOY, REVIEW or REJECT—not a proof of safety or exploitability.', chips:['DEPLOY','REVIEW','REJECT'], colour:'red' }
+      ];
+      let current = 0;
+      let playing = true;
+      let timer;
+      const stations = [...document.querySelectorAll('.station')];
+      const token = document.getElementById('token');
+      const title = document.getElementById('stepTitle');
+      const stepNumber = document.getElementById('stepNumber');
+      const detail = document.getElementById('detailMain');
+      const fill = document.getElementById('progressFill');
+      const counter = document.getElementById('counter');
+      const play = document.getElementById('play');
+      const render = () => {
+        const step = steps[current];
+        stations.forEach((station, index) => station.className = `station ${index === current ? 'active' : index < current ? 'done' : ''}`);
+        token.style.left = `calc(${7 + current * (86 / 7)}% - 16px)`;
+        token.style.background = ({blue:'linear-gradient(145deg,#7cd5ff,#5365ff)',purple:'linear-gradient(145deg,#d4baff,#8265ff)',green:'linear-gradient(145deg,#96f4c5,#26a96f)',amber:'linear-gradient(145deg,#ffe0a0,#e38a2d)',red:'linear-gradient(145deg,#ffb1bc,#df4260)'})[step.colour];
+        stepNumber.textContent = `Step ${current + 1} of ${steps.length}`;
+        title.textContent = step.title;
+        detail.innerHTML = `<p>${step.text}</p><div class="evidence">${step.chips.map((chip,i) => `<span class="chip ${i === step.chips.length - 1 && current === 7 ? 'risk' : current === 4 ? 'good' : current === 5 || current === 6 ? 'warn' : ''}">${chip}</span>`).join('')}</div>`;
+        fill.style.width = `${((current + 1) / steps.length) * 100}%`;
+        counter.textContent = `${String(current + 1).padStart(2,'0')} / ${String(steps.length).padStart(2,'0')}`;
+      };
+      const advance = () => { current = (current + 1) % steps.length; render(); };
+      const schedule = () => { clearInterval(timer); if (playing) timer = setInterval(advance, 5200); };
+      document.getElementById('next').addEventListener('click', () => { advance(); schedule(); });
+      document.getElementById('previous').addEventListener('click', () => { current = (current - 1 + steps.length) % steps.length; render(); schedule(); });
+      document.getElementById('replay').addEventListener('click', () => { current = 0; render(); schedule(); });
+      play.addEventListener('click', () => { playing = !playing; play.textContent = playing ? 'Pause' : 'Play'; schedule(); });
+      render(); schedule();
+    })();
+  </script>
+</body>
+</html>
