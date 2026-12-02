@@ -16,7 +16,7 @@ Exploratory analyses remove the overlapping score component and group byte-ident
 
 ## Reproduction inputs
 
-This code-only public export does not include raw SmartBugs JSON, Solidity source files, reviewer correspondence, or the manuscript PDF. The analysis scripts expect the derived Stage-1/Stage-2/Stage-6 files under the project `data/` layout; the source-hash audit also needs a locally held, authorized raw archive. Add those inputs only after confirming data and source redistribution terms. See the full local revision bundle for the current analysis outputs and response materials.
+This code-only public export does not include raw SmartBugs JSON, Solidity source files, reviewer correspondence, or the manuscript PDF. The analysis scripts expect the derived Stage-1/Stage-2/Stage-6 files under the project `data/` layout; the source-hash audit also needs a locally held, authorized raw archive. Add those inputs only after confirming data and source redistribution terms. Publish derived outputs separately only after checking the benchmark terms and the target journal's sharing policy.
 
 Use Python 3.10 or later. The package declares its dependencies in `source/SAGE-DEPLOY/pyproject.toml`. Example commands from the repository root:
 
